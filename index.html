@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Demlik Kahve | Balat'ta kahve, tatlı ve kahvaltı</title>
-<meta name="description" content="Demlik Kahve, Balat'ta mahalle kahvecisi. Fiyatlı menüye bak, WhatsApp'tan gel-al sipariş ver çarşamba ve cumartesi heykel, boyama ve kahve atölyelerine katıl.">
+<meta name="description" content="Demlik Kahve, Balat'ta mahalle kahvecisi. Fiyatlı menüye bak, WhatsApp'tan gel-al sipariş ver, çarşamba ve cumartesi heykel, boyama ve kahve atölyelerine katıl.">
 <meta name="theme-color" content="#F6B21A">
 <meta property="og:title" content="Demlik Kahve · Balat">
 <meta property="og:description" content="Canın ne çekiyor? Sıcak, soğuk ya da tatlı: menüden seç, WhatsApp'tan gönder.">
@@ -50,7 +50,7 @@ header .w{display:flex;align-items:center;gap:32px;height:72px}
 .logo svg{height:1.06em;width:auto;flex:none;margin:0 -.1em .155em 0;overflow:visible;transform-origin:30% 85%;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
 .logo:hover svg{transform:rotate(14deg)}
 .logo.b{color:#fff;font-size:44px}
-.dem{fill:var(--dem,var(--saf));transition:fill .5s}
+.dem{fill:var(--dem,var(--saf));transform:translateY(calc((1 - var(--dol,.35))*21px));transition:fill .5s,transform .35s}
 nav{display:none;gap:2px;font-weight:500;position:relative}
 nav a{text-decoration:none;padding:9px 15px;border-radius:99px;position:relative}
 nav a:hover{background:rgba(43,20,16,.07)}
@@ -79,6 +79,7 @@ header .btn{display:none;min-height:44px;padding:0 20px}
 .sahne{position:relative;aspect-ratio:1;width:min(100%,430px);margin:0 auto}
 .sahne img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;visibility:hidden}
 .sahne img.on{visibility:visible}
+.sahne img{-webkit-mask:linear-gradient(90deg,transparent,#000 9% 88%,transparent),linear-gradient(transparent,#000 9% 88%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 9% 88%,transparent),linear-gradient(transparent,#000 9% 88%,transparent);mask-composite:intersect}
 .bas,.alt2{position:relative;z-index:1}
 .bil{min-height:88px}
 .bil b{font:700 26px/1.15 Gabarito,sans-serif;display:block}
@@ -91,20 +92,10 @@ header .btn{display:none;min-height:44px;padding:0 20px}
 .adm span{color:#eadfdb}
 /* her bölüm üst barın altındaki ekranı doldurur, içeriği ortalanır */
 #menu,.bol{padding:clamp(40px,6.5vh,84px) 0}
-.bol,.yy{min-height:calc(100svh - 72px)}
+.bol{min-height:calc(100svh - 72px)}
 .bol{display:grid;align-content:center}
 .mus{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:end}
 .mus p{color:var(--soft);max-width:34em}
-.cub{position:sticky;top:72px;z-index:10;background:var(--bg,#fff);transition:background-color .7s;border-bottom:1px solid var(--cizgi);margin-top:26px}
-.cub .w{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
-.cub a,.cub button{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;font-weight:600;text-decoration:none;border:2px solid transparent;background:none}
-
-.cub button{border-color:var(--cizgi)}
-.cub button:hover{border-color:var(--ink)}
-.cub [data-k][aria-pressed=true]{background:var(--r);border-color:var(--r)}
-.cub [data-s]{font-size:15px}
-.cub [data-s]:first-of-type,.cub .ay{margin-left:auto}
-.cub [data-s][aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
 .kat{padding-top:34px}.kat+.kat{padding-top:60px}
 .kb{font-size:28px;font-weight:800}
 .urn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px;margin-top:22px}
@@ -124,11 +115,6 @@ header .btn{display:none;min-height:44px;padding:0 20px}
 .et{font:600 13px/1 "Instrument Sans",sans-serif;color:var(--wa);margin-left:8px;white-space:nowrap}
 .not{font-size:15px;color:var(--soft);padding-top:36px}
 .ac2{border:0;background:none;padding:12px 0;font-weight:600;text-decoration:underline;text-underline-offset:4px;color:var(--ink)}
-/* yarim yarim */
-.yy{display:grid;grid-template-columns:minmax(0,1fr)}
-.yy>img{width:100%;height:100%;min-height:340px;max-height:640px;object-fit:cover}
-.yy>div{padding:clamp(34px,5vh,72px) max(20px,3vw) clamp(70px,9vh,90px) calc(max(0px,100% - 640px) + max(20px,3vw));display:flex;flex-direction:column;justify-content:center;gap:18px}
-.yy p{max-width:34em}
 .saat{max-width:440px;width:100%}
 .saat li{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(43,20,16,.22);font-variant-numeric:tabular-nums}
 .saat .b{font-weight:600}
@@ -142,11 +128,6 @@ footer li a,footer li button,footer li .tel{display:inline-flex;align-items:cent
 footer li a:hover,footer li button:hover{text-decoration:underline;text-underline-offset:5px}
 footer .son{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.2);padding-top:22px;font-size:14px;color:#dccdc8;display:flex;flex-wrap:wrap;gap:6px 28px;justify-content:space-between}
 footer :focus-visible{outline-color:#fff}
-/* hakkimizda, rezervasyon, sss */
-.hbas{padding-top:clamp(56px,11vh,120px);padding-bottom:clamp(40px,8vh,90px)}
-.buy{font-size:clamp(33px,5.3vw,78px);line-height:1.12;max-width:17.5em;text-wrap:pretty}
-.buy img{display:inline-block;vertical-align:-.16em;height:.92em;width:1.9em;border-radius:99px;object-fit:cover;margin:0 .08em}
-.hbas p{margin-top:clamp(20px,3vh,32px);max-width:34em;font-size:clamp(17px,1.5vw,20px)}
 /* bir gün: sayfa kaydıkça saat ilerler */
 .gun{height:calc(5*78svh + 100svh)}
 .gsah{position:sticky;top:72px;height:calc(100svh - 72px);overflow:hidden;background:var(--ink);color:#fff;transition:background-color .8s,color .6s}
@@ -171,13 +152,6 @@ footer :focus-visible{outline-color:#fff}
 .gray button:first-of-type{transform:none;text-align:left}.gray button:first-of-type::before{left:0}
 .gray button:last-of-type{transform:translateX(-100%);text-align:right}.gray button:last-of-type::before{left:auto;right:0}
 .gsim{display:none}
-.sozw{padding-top:clamp(56px,10vh,110px);padding-bottom:clamp(56px,10vh,110px)}
-.soz{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);margin-top:clamp(22px,4vh,40px)}
-.soz article{background:var(--r);border-radius:28px;overflow:hidden;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center}
-.soz img{width:100%;height:auto;aspect-ratio:1;object-fit:cover}
-.soz article>div{padding:20px 22px 20px 4px}
-.soz b{display:block;font:800 clamp(30px,3.6vw,54px)/1 Gabarito,sans-serif;letter-spacing:-.02em}
-.soz p{margin-top:10px;font-size:16px;line-height:1.45}
 /* kahve testi */
 .tkart{border-radius:22px;background:var(--ink);color:#fff;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:18px;padding:clamp(16px,2vw,28px);border:0;text-align:left;aspect-ratio:1;width:100%;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 .tkart:hover{transform:translateY(-4px)}
@@ -196,26 +170,11 @@ footer :focus-visible{outline-color:#fff}
 .tson .btn{margin-top:18px}.tson p{margin-top:10px;max-width:28em}
 .tson .sat{margin-top:4px}
 
-.akart{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 14px;margin-top:clamp(20px,3.6vh,36px)}
-.at{position:relative}
-.at .f{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:1}
-.at .f img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-.at:hover .f img{transform:scale(1.05)}
-.at time{position:absolute;left:10px;top:10px;background:#fff;border-radius:14px;padding:7px 12px;font-weight:600;font-size:14px;line-height:1.25}
-.at:first-child time{background:var(--saf)}
-.at h3{font-size:clamp(20px,2vw,25px);margin-top:14px}
-.at p{color:var(--soft);font-size:15px;margin-top:4px}
-.at h3 .ac:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
-.agr{display:grid;gap:14px;margin-top:64px;grid-template-columns:minmax(0,1fr)}
-.agr figure{margin:0;border-radius:22px;overflow:hidden}
-.agr img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/2}
-.agr>div{background:var(--pem);border-radius:22px;padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:14px}
-.agr h3{font-size:clamp(26px,2.6vw,34px);font-weight:800}
 .dah{display:flex;flex-wrap:wrap;gap:4px 18px;color:var(--soft);font-size:15px}
 .gz{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .fy.top{margin-left:auto;font-size:21px}
 .udet form{display:grid;gap:16px}
-.udet.at2 .g img{object-position:50% 50%}
+.udet.at2 .g img{object-position:50% 50%}.udet.at2 .y{gap:12px;padding-top:20px;padding-bottom:18px}
 #agun span{flex-direction:column;align-items:flex-start;justify-content:center;border-radius:18px;padding:9px 18px;line-height:1.3}
 #agun small{font-weight:500;font-size:14px}
 label,legend{font-weight:600;font-size:15px}
@@ -272,7 +231,7 @@ dialog::backdrop{background:rgba(43,20,16,.6)}
 .atla:focus{left:0}
 .hmb{width:46px;height:46px;border:0;background:none;padding:11px;margin-right:-11px}
 nav.u1.gor{display:flex;flex-direction:column;gap:0;position:absolute;left:0;right:0;top:72px;background:var(--ust,#fff);padding:6px max(20px,3vw) 22px;box-shadow:0 24px 40px rgba(43,20,16,.18)}
-nav.u1.gor a{font:700 24px/1 Gabarito,sans-serif;padding:17px 0;border-bottom:1px solid var(--cizgi)}
+nav.u1.gor a{border-radius:0;font:700 24px/1 Gabarito,sans-serif;padding:17px 0;border-bottom:1px solid var(--cizgi)}
 /* sepet */
 .sep{position:fixed;z-index:30;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));max-width:520px;margin:0 auto;background:var(--ink);color:#fff;border-radius:26px;box-shadow:0 14px 40px rgba(43,20,16,.35);overflow:hidden}
 .sep :focus-visible{outline-color:#fff;outline-offset:-4px}
@@ -294,21 +253,18 @@ nav.u1.gor a{font:700 24px/1 Gabarito,sans-serif;padding:17px 0;border-bottom:1p
 .gir.gl{opacity:1;transform:none;transition:opacity .7s var(--g,0s),transform .9s var(--g,0s) cubic-bezier(.2,.8,.2,1)}
 .yeni .u{animation:cik .6s calc(var(--n)*45ms) cubic-bezier(.2,.8,.2,1) backwards}
 @keyframes cik{from{opacity:0;transform:translateY(30px) scale(.97)}}
-@media(max-width:639px){.yy,.bol{min-height:0}.yy>img{height:250px;min-height:0;object-position:50% 78%}.at time{font-size:12.5px;padding:5px 9px;left:8px;top:8px;border-radius:11px}.vit .w{padding-top:22px;padding-bottom:104px}.duy{padding-left:12px;padding-right:12px}header .w{gap:10px}.sag{gap:10px}.durum{font-size:14px;white-space:nowrap}.durum span{font-size:14px}.scm span{padding:0 14px;font-size:15px}.u .ek{top:auto;right:0;bottom:-2px}.u .fy{min-height:46px;padding-right:52px;line-height:1.3}.vit .w{padding-top:24px}.sahne{width:min(66%,250px);margin-top:-10px;margin-bottom:-10px}.bil{min-height:0}.sat{margin-top:16px}h1{font-size:clamp(42px,12.5vw,60px)}}
+@media(max-width:639px){.bol{min-height:0}.vit .w{padding-top:22px;padding-bottom:104px}.duy{padding-left:12px;padding-right:12px}header .w{gap:10px}.sag{gap:10px}.durum{font-size:14px;white-space:nowrap}.durum span{font-size:14px}.scm span{padding:0 14px;font-size:15px}.u .ek{top:auto;right:0;bottom:-2px}.u .fy{min-height:46px;padding-right:52px;line-height:1.3}.vit .w{padding-top:24px}.sahne{width:min(66%,250px);margin-top:-10px;margin-bottom:-10px}.bil{min-height:0}.sat{margin-top:16px}h1{font-size:clamp(42px,12.5vw,60px)}}
 @media(min-width:640px){.urn{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 22px}.u .ek{right:14px;top:14px}}
 @media(min-width:720px){
  header .btn{display:inline-flex}
  .vit .w{grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);column-gap:24px;padding-top:20px;padding-bottom:68px;align-items:center;min-height:min(690px,calc(100vh - 170px))}
  .sahne{grid-column:2;grid-row:1/4;width:min(100%,660px)}
  .vit .bas{align-self:end}.vit .alt2{align-self:start;margin-top:28px}
- .yy{grid-template-columns:repeat(2,minmax(0,1fr))}
- .yy>img{height:0;min-height:100%;max-height:none}
- .yy.t>img{order:2;border-radius:44px 0 0 0}
 }
-@media(min-width:720px){.adm ol,.soz{grid-template-columns:repeat(3,minmax(0,1fr))}.akart{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 22px}.agr{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:22px}.agr img{aspect-ratio:auto;max-height:420px;min-height:340px}.at .f{aspect-ratio:4/3}.udet.res{grid-template-columns:repeat(2,minmax(0,1fr))}.udet.res .g :is(img,video){aspect-ratio:auto;min-height:100%}.udet.res .g{align-self:stretch}}
+@media(min-width:720px){.adm ol{grid-template-columns:repeat(3,minmax(0,1fr))}.udet.res{grid-template-columns:repeat(2,minmax(0,1fr))}.udet.res .g :is(img,video){aspect-ratio:auto;min-height:100%}.udet.res .g{align-self:stretch}}
 @media(min-width:960px){.urn{grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 22px}nav.u1{display:flex}.hmb,.sep.yok{display:none}.iki{grid-template-columns:repeat(2,minmax(0,1fr))}footer{padding-bottom:40px}footer .w{grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr))}footer .b1{grid-column:auto}}
-@media(min-width:960px) and (max-height:780px){h1{font-size:clamp(46px,6vw,82px)}.vit .alt2{margin-top:18px}.bil{min-height:0}.sat{margin-top:18px}.sahne{width:min(100%,540px)}h2{font-size:clamp(34px,3.7vw,50px)}.kat{padding-top:14px}.yy>div{gap:14px}}
-@media(min-width:720px){.soz{gap:22px}.soz article{display:block}.soz article>div{padding:0 clamp(20px,2.2vw,32px) clamp(24px,2.6vw,36px);margin-top:-14px;position:relative}.tsec{grid-template-columns:repeat(2,minmax(0,1fr))}.tson{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tson img{width:100%;order:2;margin:0}}
+@media(min-width:960px) and (max-height:780px){h1{font-size:clamp(46px,6vw,82px)}.vit .alt2{margin-top:18px}.bil{min-height:0}.sat{margin-top:18px}.sahne{width:min(100%,540px)}h2{font-size:clamp(34px,3.7vw,50px)}.kat{padding-top:14px}}
+@media(min-width:720px){.tsec{grid-template-columns:repeat(2,minmax(0,1fr))}.tson{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tson img{width:100%;order:2;margin:0}}
 @media(min-width:960px){
  .gsah{background:var(--gz,#F9DCCB);color:var(--gy,var(--ink))}
  .gvid{left:auto;right:calc(max(0px,50% - 640px) + max(20px,3vw));top:clamp(20px,4vh,44px);bottom:clamp(20px,4vh,44px);width:min(39vw,560px);border-radius:32px;overflow:hidden}
@@ -323,17 +279,162 @@ nav.u1.gor a{font:700 24px/1 Gabarito,sans-serif;padding:17px 0;border-bottom:1p
 @media(max-width:959px) and (max-height:700px){.gsa{font-size:88px}.gmet h3{font-size:26px}.gmet p{font-size:16px;margin-top:6px}.gmet .btn{margin-top:12px;min-height:46px}}
 @media(max-width:959px) and (max-height:520px){.gvid{bottom:0;left:50%}.gvid::after{background:linear-gradient(90deg,#2B1410,rgba(43,20,16,0) 45%)}.gsa{font-size:60px;top:12px}.gmet{right:46%;bottom:136px}.gmet h3{font-size:22px}.gmet p{font-size:15px;line-height:1.35}.gmet .btn{display:none}.gray{right:54%;bottom:82px}}
 @media(max-width:400px){.durum span{font-size:14px}.sec button{padding:0 16px}}
+/* ===== v3: canlılık ===== */
+.dil{border:2px solid var(--ink);background:none;border-radius:99px;min-width:44px;min-height:38px;font-weight:700;font-size:14px;padding:0 10px}
+.dil:hover{background:var(--ink);color:#fff}
+/* demlikten dökülen geçiş */
+.dokul{position:fixed;inset:0;z-index:19;pointer-events:none;visibility:hidden;display:grid;place-items:center}
+.dokul.ac{visibility:visible;pointer-events:auto}
+.dokul svg{position:absolute;inset:0;width:100%;height:100%}
+.dokul b{position:relative;font:800 clamp(54px,11vw,170px)/1 Gabarito,sans-serif;letter-spacing:-.03em;opacity:0;transform:translateY(40px)}
+header.dok1 .logo svg{transform:rotate(24deg)}
+/* vitrin */
+.uc{position:absolute;top:0;left:calc(50% - 50vw);width:100vw;height:100%;pointer-events:none;z-index:0}
+.hava{position:relative;z-index:1;justify-self:start;border:0;background:rgba(255,255,255,.88);border-radius:18px;padding:10px 16px;margin-top:16px;text-align:left;line-height:1.3;font-size:15px;transition:background .2s,transform .3s cubic-bezier(.2,1.6,.4,1)}
+.hava:hover{background:#fff;transform:translateY(-3px)}
+.hava b{font:700 18px/1.2 Gabarito,sans-serif;display:block}
+/* menü tek ekran */
+.cub{position:sticky;top:72px;z-index:10;background:var(--bg,#fff);transition:background-color .7s}
+.cub>.w{display:flex;align-items:center;gap:10px 30px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.sek{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1 1 300px;padding:3px 0}
+.sek button{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;font-weight:600;background:none;border:2px solid var(--cizgi);transition:background .25s,border-color .2s}
+.sek button:hover{border-color:var(--ink)}
+.sek [data-k][aria-pressed=true]{background:var(--r);border-color:var(--r)}
+.sek [data-s]{font-size:15px}.sek .ay{margin-left:auto}
+.sek [data-s][aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+#menu{padding:0 0 clamp(26px,4vh,48px);min-height:calc(100svh - 72px)}
+#menu .kat{padding-top:0}#menu .kat+.kat{padding-top:44px}#menu .kb{padding-top:14px}
+#menu .urn{margin-top:12px}
+.not{padding-top:20px}
+.u .f{position:relative;transform:perspective(700px) rotateX(var(--ex,0deg)) rotateY(var(--ey,0deg));transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.u .f::before,.u .f::after{content:"";position:absolute;z-index:1;left:46%;top:34%;width:22%;height:52%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.75),rgba(255,255,255,0));filter:blur(7px);opacity:0;pointer-events:none}
+.u .f::after{left:34%;width:18%}
+.kat[data-k=sicak] .u:is(:hover,:focus-within) .f::before{animation:buhar 2.2s ease-out infinite}
+.kat[data-k=sicak] .u:is(:hover,:focus-within) .f::after{animation:buhar 2.6s .5s ease-out infinite}
+@keyframes buhar{0%{opacity:0;transform:translateY(20%) scale(.6)}30%{opacity:.9}100%{opacity:0;transform:translate(18%,-105%) scale(1.5)}}
+.kat[data-k=soguk] .u:hover img{animation:calka .7s ease-in-out}
+@keyframes calka{0%,100%{transform:scale(1.06)}20%{transform:scale(1.06) rotate(-4deg)}45%{transform:scale(1.07) rotate(3.4deg)}70%{transform:scale(1.06) rotate(-2deg)}}
+.kat[data-k=tatli] .u:hover img{animation:hopla .6s cubic-bezier(.3,1.5,.5,1)}
+@keyframes hopla{0%{transform:none}35%{transform:scale(1.13,1.02)}65%{transform:scale(1.03,1.12)}100%{transform:scale(1.06)}}
+.ucan{position:fixed;z-index:40;border-radius:22px;object-fit:cover;pointer-events:none}
+.sep.zip{animation:zip .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes zip{40%{transform:scale(1.05,.92)}70%{transform:scale(.98,1.06)}}
+#ac{position:relative;isolation:isolate;overflow:hidden}
+#ac::before{content:"";position:absolute;z-index:-1;left:0;width:200%;height:100%;top:calc(100% - var(--sv,0%));background:#9A5A2C;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 60' preserveAspectRatio='none'%3E%3Cpath d='M0 6q25-8 50 0t50 0 50 0 50 0V60H0z'/%3E%3C/svg%3E") 0 0/50% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 60' preserveAspectRatio='none'%3E%3Cpath d='M0 6q25-8 50 0t50 0 50 0 50 0V60H0z'/%3E%3C/svg%3E") 0 0/50% 100%;animation:ak 5s linear infinite;transition:top .8s cubic-bezier(.3,1.3,.5,1)}
+.nere{display:flex;gap:8px;margin:14px 0 2px}
+.nere button{flex:1;min-height:46px;border-radius:99px;border:2px solid rgba(255,255,255,.35);background:none;color:#fff;font-weight:600}
+.nere button[aria-pressed=true]{background:var(--saf);border-color:var(--saf);color:var(--ink)}
+/* atölye tezgâhı */
+.ato{overflow:clip}
+.atg{display:grid;gap:26px;grid-template-columns:minmax(0,1fr)}
+.atp{color:var(--soft);margin-top:14px;max-width:34em}.atp a{color:var(--ink);font-weight:600}
+.ats{margin-top:clamp(12px,2.4vh,24px);border-top:2px solid var(--ink)}
+.ar{position:relative;display:grid;width:100%;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;align-items:center;border:0;border-bottom:1px solid rgba(43,20,16,.2);background:none;text-align:left;padding:9px 0;min-height:58px;isolation:isolate;transition:padding .35s cubic-bezier(.2,.8,.2,1)}
+.ar::before{content:"";position:absolute;z-index:-1;inset:5px 0;border-radius:18px;background:var(--b);transform:scaleX(0);transform-origin:0 50%;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.ar[aria-pressed=true]{padding-left:18px;padding-right:18px}.ar[aria-pressed=true]::before{transform:none}
+.ar b{font:700 clamp(21px,2vw,27px)/1.1 Gabarito,sans-serif}
+.ar time{font-size:14.500px;font-weight:600;text-align:right;line-height:1.3}
+.ar small{display:block;font-size:14px;font-weight:400}
+.tez{border-radius:32px;overflow:hidden;background:var(--ink);color:#fff;display:flex;flex-direction:column}
+.tfo{position:relative;aspect-ratio:1/.84;overflow:hidden;background:var(--saf);isolation:isolate}
+.tfo canvas{position:absolute;left:0;top:50%;width:100%;height:auto;aspect-ratio:1;transform:translateY(-50%)}
+#tboya{mix-blend-mode:multiply;-webkit-mask:url(img/maske_kupa.webp) 0 0/100% 100%;mask:url(img/maske_kupa.webp) 0 0/100% 100%;display:none}
+.tez.kupa #tboya{display:block}
+.tez.kupa .tfo{cursor:var(--imlec,crosshair)}
+.tip{position:absolute;left:18px;top:16px;background:#fff;color:var(--ink);border-radius:16px 16px 16px 4px;padding:9px 15px;font-weight:600;font-size:15px;pointer-events:none;transition:opacity .4s,transform .4s}
+.tip.git{opacity:0;transform:translateY(-8px)}
+.tkun{padding:14px 18px 16px;display:grid;gap:12px}
+.tkun p{font-size:15px;line-height:1.45;color:#eadfdb}
+.boya{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.boya button{width:44px;height:44px;border-radius:50%;border:0;padding:0;background:none;color:#fff;display:grid;place-items:center;transition:transform .25s cubic-bezier(.3,1.7,.5,1),background .2s}
+.boya .rk{background:var(--c);box-shadow:inset 0 -5px 0 rgba(0,0,0,.18),0 0 0 1.5px rgba(255,255,255,.35)}
+.boya button:hover{transform:translateY(-3px)}
+.boya .rk[aria-pressed=true]{transform:scale(1.12);outline:3px solid #fff;outline-offset:2px}
+.boya .dm{border:2px solid rgba(255,255,255,.35)}.boya .dm[aria-pressed=true]{background:#fff;color:var(--ink);border-color:#fff}
+.boya .dm canvas{width:26px;height:26px}.boya .dm svg{width:22px;height:22px}
+.boya i{width:1px;height:28px;background:rgba(255,255,255,.25);margin:0 3px}
+.tkun .alt3{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}
+.tkun .ac2{color:#fff;padding:10px 0;font-size:15px}
+.tkun .btn{background:var(--saf);border-color:var(--saf);color:var(--ink);min-height:48px;padding:0 22px}.tkun .btn:hover{background:#ffc93f}
+.tkun :focus-visible{outline-color:#fff}
+/* bir gün */
+.gba{position:absolute;left:20px;top:14px;font-size:22px;font-weight:700;letter-spacing:0}
+.gsa{top:44px}
+/* sorular */
+.sss{position:relative;overflow:hidden;padding-bottom:0}
+.sss.can{align-content:space-between;padding-top:clamp(26px,5vh,60px)}
+.sss.can .iki{display:none}
+.sg{display:grid;gap:22px 48px;grid-template-columns:minmax(0,1fr);align-items:start}
+.sg p{margin-top:14px;max-width:30em}.sg p a{font-weight:600}
+.cev{position:relative;padding-top:84px}
+.cdem{position:absolute;left:14px;top:0;height:78px;width:auto;transform-origin:78% 45%;--dem:#fff;--dol:.8}
+.cev.dok2 .cdem{animation:dokdem 1.15s cubic-bezier(.3,.9,.3,1)}
+@keyframes dokdem{0%,100%{transform:none}25%,65%{transform:rotate(38deg) translate(4px,-6px)}}
+.akis{position:absolute;left:92px;top:50px;width:9px;height:44px;border-radius:9px;background:var(--ck);transform:scaleY(0);transform-origin:50% 0}
+.cev.dok2 .akis{animation:akis 1s .12s ease-in-out}
+@keyframes akis{0%{transform:scaleY(0);transform-origin:50% 0}30%,60%{transform:none;transform-origin:50% 0}61%{transform-origin:50% 100%}100%{transform:scaleY(0);transform-origin:50% 100%}}
+.ckut{position:relative;background:var(--ck,#fff);color:var(--cy,var(--ink));border-radius:28px;padding:22px 26px 24px;min-height:150px}
+.cev.dok2 .ckut{animation:dolus .8s .25s cubic-bezier(.3,.8,.2,1) backwards}
+@keyframes dolus{from{clip-path:circle(0 at 82px 0)}to{clip-path:circle(150% at 82px 0)}}
+.ckut h3{font-size:clamp(21px,2vw,27px);font-weight:800}.ckut p{margin-top:8px;max-width:38em}
+.havuz{position:relative;width:100%;height:clamp(230px,42vh,420px);touch-action:pan-y}
+.hap2{position:absolute;left:0;top:0;border:0;border-radius:99px;min-height:52px;padding:0 24px;background:var(--b);color:var(--y,var(--ink));font:700 17px/1 Gabarito,sans-serif;white-space:nowrap;will-change:transform;cursor:grab;user-select:none;-webkit-user-select:none;transition:box-shadow .2s}
+.hap2:active{cursor:grabbing}.hap2:hover{box-shadow:0 0 0 3px var(--ink)}
+.hap2[aria-pressed=true]{box-shadow:0 0 0 4px var(--ink)}
+/* konum + alt bilgi tek ekran */
+.yer{display:grid;align-content:center;padding:clamp(28px,5vh,56px) 0 clamp(54px,8vh,80px);min-height:calc(100svh - 72px - var(--fb,0px))}
+.yer .w{display:grid;gap:26px 48px;align-items:center;width:100%;grid-template-columns:minmax(0,1fr)}
+.yer h2{font-size:clamp(32px,3.5vw,48px)}.yer p{margin-top:12px;max-width:30em}.yer .kuc{color:inherit;margin:12px 0 14px}
+.y3{position:relative;margin:0;border-radius:28px;overflow:hidden;aspect-ratio:4/3;isolation:isolate}
+.y3 img{width:100%;height:100%;object-fit:cover;object-position:50% 66%;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.y3:hover img{transform:scale(1.07)}
+.y3 canvas,.gece{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.gece{opacity:0;transition:opacity 1s;background:radial-gradient(38% 34% at 53% 66%,rgba(255,190,90,.55),rgba(255,170,60,0)),rgba(24,24,66,.72);mix-blend-mode:multiply}
+.y3.gc .gece{opacity:1}.y3.gc::after{content:"";position:absolute;inset:0;background:radial-gradient(22% 26% at 53% 68%,rgba(255,196,96,.8),rgba(255,170,60,0));mix-blend-mode:screen;pointer-events:none}
+.y3 figcaption{position:absolute;left:12px;bottom:12px;background:#fff;border-radius:14px;padding:7px 13px;font-weight:600;font-size:14px}
+footer{padding-top:34px}footer .w{gap:22px 48px}footer li a,footer li button,footer li .tel{min-height:36px}footer .son{padding-top:16px}
+@media(max-width:959px){footer li a,footer li button,footer li .tel{min-height:44px}.hap2{font-size:15px;padding:0 18px;min-height:46px}.havuz{height:min(640px,calc(var(--hn,11)*50px + 20px))}.sss.can{min-height:0}}
+@media(max-width:639px){.cub>.w{padding-top:10px;gap:4px 20px}.cub h2{display:none}.sek{flex-basis:100%;margin-right:-20px;padding-right:20px}#menu{padding-top:30px}.boya button{width:40px;height:40px}.boya i{display:none}.tez{margin:0 -8px}.dil{min-width:42px;padding:0 6px}.durum span{max-width:none}}
+@media(max-width:959px){.atl{display:contents}.atl>*{order:3}.atl>h2{order:0}.atl>h2+p{order:1;margin-top:-12px}.tez{order:2}.ats{margin-top:0}}
+@media(max-width:719px){.hava{order:5;margin-top:18px}.logo{font-size:29px}footer .logo.b{font-size:44px}.dil{min-width:38px;min-height:38px;padding:0 5px;font-size:13px}.sag{gap:9px}}
+.tel{white-space:nowrap}
+@media(min-width:720px){.yer .w{grid-template-columns:repeat(2,minmax(0,1fr))}.y3{grid-column:1/-1;aspect-ratio:21/9}}
+@media(min-width:960px){
+ .hava{position:absolute;right:max(20px,3vw);bottom:62px;margin:0;border-radius:22px 22px 4px 22px}
+ .atg{grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:0 clamp(36px,5vw,76px);align-items:center}
+ .atl{order:0}.ar{min-height:0;padding:clamp(5px,1vh,11px) 0}
+ .tfo{aspect-ratio:auto;height:min(58vh,520px)}
+ .bol.ato{padding:clamp(18px,3vh,44px) 0}
+ .sg{grid-template-columns:minmax(0,.8fr) minmax(0,1fr)}.hap2{font-size:clamp(18px,1.55vw,30px);min-height:clamp(54px,4.4vw,86px);padding:0 clamp(24px,2.1vw,42px)}.ckut p{font-size:clamp(17px,1.2vw,22px)}
+ .boya{gap:6px;flex-wrap:nowrap;justify-content:space-between}.boya button{width:38px;height:38px}.boya i{margin:0}
+ .yer .w{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr)}.y3{grid-column:auto;aspect-ratio:4/3.3}
+ .gba{left:0;top:clamp(22px,4.500vh,48px);font-size:26px}.gsa{top:clamp(56px,10vh,110px)}
+}
+@media(min-width:1080px){
+ .urn{grid-template-columns:repeat(var(--st,6),minmax(0,1fr));gap:18px 18px}
+
+ #menu{--fh:clamp(140px,calc((100svh - 72px - 330px)/2),250px)}
+ #menu .f{aspect-ratio:auto;height:var(--fh)}
+ .tkart{aspect-ratio:auto;height:var(--fh);padding:18px;gap:8px}
+ .tkart.g2{grid-column:span 2}.tkart b{font-size:22px}.tkart.g3{grid-column:span 3}:is(.g2,.g3) b{font-size:30px}
+ .yildiz .u:first-child{grid-area:span 2/span 2}#menu .yildiz .u:first-child .f{height:calc(2*var(--fh) + 71px)}.yildiz .u:first-child p{top:calc(2*var(--fh) + 63px)}
+ .u h3{margin-top:9px;font-size:19px}.u .fy{margin-top:3px}.u .ek{right:10px;top:10px;width:42px;height:42px}
+ .u p{position:absolute;z-index:2;margin:0;left:8px;right:8px;top:calc(var(--fh) - 8px);transform:translateY(calc(-100% + 8px));opacity:0;background:#fff;color:var(--ink);border-radius:14px;padding:8px 12px;font-size:14px;line-height:1.3;pointer-events:none;transition:opacity .2s,transform .35s cubic-bezier(.2,.8,.2,1)}
+ .u:is(:hover,:focus-within) p{opacity:1;transform:translateY(-100%)}
+ .not{padding-top:14px}.not .ac2{padding:4px 0}
+}
+
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,.yeni .u{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="demlik" viewBox="0 0 74 78"><path fill="currentColor" fill-rule="evenodd" d="M6 27h20a25.500 25.500 0 0 1 0 51H6a6 6 0 0 1-6-6V33a6 6 0 0 1 6-6zM14 40v25h11a12.500 12.500 0 0 0 0-25z"/><path class="dem" d="M14 53q5-4 12 0t11.300-1a12.500 12.500 0 0 1-12.300 13H14z"/><path fill="currentColor" d="M4 22a19 11 0 0 1 38 0z"/><circle cx="23" cy="6" r="5" fill="currentColor"/><path fill="currentColor" d="M44 35q12-1 14-15h11q-1 24-20 30z"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="demlik" viewBox="0 0 74 78"><path fill="currentColor" fill-rule="evenodd" d="M6 27h20a25.500 25.500 0 0 1 0 51H6a6 6 0 0 1-6-6V33a6 6 0 0 1 6-6zM14 40v25h11a12.500 12.500 0 0 0 0-25z"/><clipPath id="delik"><path d="M14 40v25h11a12.5 12.5 0 0 0 0-25z"/></clipPath><g clip-path="url(#delik)"><path class="dem" d="M-34 43q6-4 12 0t12 0 12 0 12 0 12 0 12 0 12 0V90H-34z"/></g><path fill="currentColor" d="M4 22a19 11 0 0 1 38 0z"/><circle cx="23" cy="6" r="5" fill="currentColor"/><path fill="currentColor" d="M44 35q12-1 14-15h11q-1 24-20 30z"/></symbol></svg>
 <a class="atla" href="#menu">Menüye geç</a>
 <button class="duy" id="duy">Çarşamba ve cumartesi atölye var</button>
 <header><div class="w">
  <a class="logo" href="#bas" aria-label="Demlik, sayfanın başı"><svg viewBox="0 0 74 78" aria-hidden="true"><use href="#demlik"/></svg><span aria-hidden="true">emlik</span></a>
  <nav class="u1" id="nav" aria-label="Ana menü"><i class="hap" id="hap"></i><a href="#menu">Menü</a><a href="#atolye">Atölyeler</a><a href="#hakkimizda">Hakkımızda</a><a href="#sss">Sorular</a><a href="#yer">İletişim</a></nav>
- <div class="sag"><span class="durum" id="durum"><i></i><span>Hafta içi 07.00-22.00</span></span><a class="btn d" href="#menu">Gel-al sipariş</a><button class="hmb" id="hmb" aria-label="Menüyü aç" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h20M2 12h20M2 18h20" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
+ <div class="sag"><button class="dil" id="dil" aria-label="Switch to English">EN</button><span class="durum" id="durum"><i></i><span>Hafta içi 07.00-22.00</span></span><a class="btn d" href="#menu">Gel-al sipariş</a><button class="hmb" id="hmb" aria-label="Menüyü aç" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h20M2 12h20M2 18h20" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
 </div></header>
 
 <main id="bas">
@@ -344,6 +445,8 @@ nav.u1.gor a{font:700 24px/1 Gabarito,sans-serif;padding:17px 0;border-bottom:1p
   <div class="sec" role="radiogroup" aria-label="Ne istersin" id="sec"></div>
  </div>
  <div class="sahne" id="sahne"></div>
+ <canvas class="uc" id="uc" aria-hidden="true"></canvas>
+ <button class="hava" id="hava" hidden></button>
  <div class="alt2">
   <div class="bil" id="bil" aria-live="polite"></div>
   <div class="sat"><button class="btn d" id="vekle">Siparişe ekle</button><a class="btn" href="#menu">Tüm menü</a></div>
@@ -353,61 +456,54 @@ nav.u1.gor a{font:700 24px/1 Gabarito,sans-serif;padding:17px 0;border-bottom:1p
 <section class="adm" aria-label="Sipariş nasıl verilir"><div class="dalga" aria-hidden="true"><i></i><i></i></div><ol class="w"><li><b>Seç</b><span>Menüden ürünü, boyunu ve sütünü belirle.</span></li><li><b>Gönder</b><span>Siparişin hazır mesaj olarak WhatsApp'ta açılır.</span></li><li><b>Teslim al</b><span>İçecekler 10, kahvaltı 20 dakikada hazır. Ödeme kasada.</span></li></ol></section>
 
 <section id="menu">
- <div class="w mus"><h2>Menü</h2><button class="btn" id="benim">Senin kahven hangisi?</button></div>
- <div class="cub"><div class="w" id="cub"></div></div>
+ <div class="cub"><div class="w"><h2>Menü</h2><div class="sek" id="cub"></div></div></div>
  <div class="w" id="kats"></div>
  <p class="w not">Fiyatlara KDV dahildir, servis ücreti yoktur. <button class="ac2" data-m="alerjen">Alerjen tablosunu aç</button></p>
 </section>
 
-<section class="bol ato" id="atolye"><div class="w">
- <div class="mus"><h2>Kahveni al, bir şeyler yap</h2><p>Her çarşamba akşamı ve cumartesi sabahı atölye var. En fazla 8 kişi, deneyim gerekmez, malzeme ve içecek dahil.</p></div>
- <div class="akart" id="akart"></div>
- <div class="agr">
-  <figure><img src="img/at_grup.webp" alt="Akşam ışığında uzun masada birlikte kupa ve tuval boyayan altı kişi" loading="lazy" width="1264" height="848" data-foto="atölye akşamı"></figure>
-  <figure><img src="img/at_raf.webp" alt="Rafta el yapımı kil büst, boyanmış kupalar, mozaik altlık, limonlu tuval ve boyalı cam" loading="lazy" width="900" height="900" data-foto="biten işler"></figure>
-  <div><h3>Yaptığın parça senin</h3><p>Doğum günü, ekip buluşması ya da arkadaş grubu için masayı kapatabilirsin. 6 kişiden başlar, günü birlikte seçeriz.</p><a class="btn d" data-wa="grup" href="#yer">Grup için yaz</a></div>
+<section class="bol ato" id="atolye"><div class="w atg">
+ <div class="atl">
+  <h2>Kahveni al, bir şeyler yap</h2>
+  <p class="atp">Her çarşamba akşamı ve cumartesi sabahı. En fazla 8 kişi, deneyim gerekmez, malzeme ve içecek dahil.</p>
+  <div class="ats" id="ats" role="group" aria-label="Atölye seç"></div>
+  <p class="atp">6 kişiden kalabalık mısınız? Masayı size kapatalım. <a data-wa="grup" href="#yer">Grup için yaz</a></p>
+ </div>
+ <div class="tez" id="tez">
+  <div class="tfo" id="tfo"><canvas id="tzem" width="900" height="900" role="img"></canvas><canvas id="tboya" width="900" height="900" aria-hidden="true"></canvas><span class="tip" id="tip">Kupa boş, fırça sende</span></div>
+  <div class="tkun" id="tkun"></div>
  </div>
 </div></section>
 
 <section class="hkm" id="hakkimizda">
- <div class="w hbas">
-  <h2 class="buy">Mahalleye bir kahveci lazımdı. Eski bir ahşap dükkân <img src="img/balat.webp" alt="" loading="lazy" width="900" height="900" style="object-position:50% 62%"> bulduk, içine dört masa <img src="img/ic.webp" alt="" loading="lazy" width="1264" height="848" style="object-position:30% 70%"> ve ikinci el bir espresso makinesi <img src="img/makine.webp" alt="" loading="lazy" width="900" height="900" style="object-position:50% 70%"> koyduk.</h2>
-  <p>Masalar arttı, makine değişti. Sabah uğradığında adını ve kahveni bilen o yer hâlâ aynı. İnanmazsan bir gününü bizimle geçir.</p>
- </div>
  <div class="gun" id="gun">
   <div class="gsah" id="gsah">
    <div class="gvid" id="gvid" aria-hidden="true"></div>
-   <div class="gyaz"><time class="gsa" id="gsa" aria-hidden="true">07.00</time><div class="gmet" id="gmet"></div></div>
+   <div class="gyaz"><h2 class="gba">Demlik'te bir gün</h2><time class="gsa" id="gsa" aria-hidden="true">07.00</time><div class="gmet" id="gmet"></div></div>
    <div class="gray" id="gray" role="group" aria-label="Günün saatleri"><i class="gdol" id="gdol"></i></div>
-  </div>
- </div>
- <div class="w sozw">
-  <h2>Üç sözümüz var</h2>
-  <div class="soz">
-   <article style="--r:var(--saf)"><img src="img/soz_cekirdek.webp" alt="Kâsede taze kavrulmuş kahve çekirdekleri" loading="lazy" width="1000" height="1000"><div><b>10 gün</b><p>Çekirdeği haftada iki kez, az miktarda kavuruyoruz. Rafta on günü geçen kahveyi fincana koymuyoruz.</p></div></article>
-   <article style="--r:var(--pem)"><img src="img/h_sansebastian.webp" alt="Bir dilim San Sebastian cheesecake" loading="lazy" width="1000" height="1000"><div><b>Her sabah</b><p>Cheesecake, kurabiye ve limonata sabah yapılır. Biten o gün için biter, dondurup ertesi güne saklamayız.</p></div></article>
-   <article style="--r:var(--buz)"><img src="img/soz_termos.webp" alt="Sütlü kahve dolu seramik termos bardak" loading="lazy" width="1000" height="1000"><div><b>10 ₺ indirim</b><p>Kendi bardağınla gel, kahven 10 ₺ ucuzlasın. Telvesini isteyen komşularımıza bahçeleri için veriyoruz.</p></div></article>
   </div>
  </div>
 </section>
 
 <section class="bol sss" id="sss"><div class="w">
- <div class="mus"><h2>Sık sorulan sorular</h2><p>Aradığını bulamadın mı? <a data-wa="soru" href="#yer">WhatsApp'tan sor</a>.</p></div>
+ <div class="sg"><div><h2>Aklına ne takıldı?</h2><p>Bir soruya dokun, demlik cevabını döksün. Listede yoksa <a data-wa="soru" href="#yer">WhatsApp'tan sor</a>.</p></div>
+ <div class="cev" id="cev" hidden><svg class="cdem" viewBox="0 0 74 78" aria-hidden="true"><use href="#demlik"/></svg><i class="akis" aria-hidden="true"></i><div class="ckut" id="ckut" aria-live="polite"></div></div></div>
  <div class="iki"><div><details name="soru" open><summary>Siparişim ne kadar sürede hazır olur?</summary><p>İçecekler yaklaşık 10 dakikada, kahvaltı tabağı 20 dakikada hazır olur. Yoğun saatlerde süreyi WhatsApp'tan yazarız.</p></details><details name="soru"><summary>Ödemeyi nasıl yapıyorum?</summary><p>Ödeme teslim alırken kasada yapılır. Nakit, banka kartı, kredi kartı ve temassız ödeme geçerlidir.</p></details><details name="soru"><summary>Atölyelere katılmak için deneyim gerekiyor mu?</summary><p>Hayır, hepsi başlangıç seviyesinde. Malzemeler ve içecekler ücrete dahil, yanında bir şey getirmene gerek yok.</p></details><details name="soru"><summary>Yaptığım parçayı eve götürebilir miyim?</summary><p>Evet, yaptığın her şey senin. Tuval, heykel, cam ve mozaik aynı gün seninle gelir. Kupalar fırınlanır, bir hafta sonra kafeden alırsın.</p></details><details name="soru"><summary>Atölye kaydımı iptal edebilir miyim?</summary><p>Evet. Ön ödeme almıyoruz. Gelemeyeceksen en geç 24 saat önce yaz, yerini bekleyen birine verelim ya da seni başka bir tarihe geçirelim.</p></details><details name="soru"><summary>Masa ayırtmam gerekiyor mu?</summary><p>Hafta içi genellikle gerekmez. Hafta sonu 5 kişi ve üzeri geleceksen WhatsApp'tan yazmanı öneririz, masanı 15 dakika tutarız.</p></details></div><div><details name="soru"><summary>Bitkisel ve laktozsuz süt var mı?</summary><p>Var. Laktozsuz süt için fark almıyoruz, yulaf ve badem sütü 25 ₺ ekler. Sütlü bir içeceğe dokunduğunda süt seçeneğini görürsün.</p></details><details name="soru"><summary>Alerjim var, neye dikkat etmeliyim?</summary><p>Her ürünün detayında içerdiği alerjenler yazar. Mutfağımızda süt, gluten, yumurta, susam, soya ve kuruyemiş birlikte kullanılır; bu yüzden iz miktarda bulaşma olabilir. Ciddi bir alerjin varsa sipariş vermeden bize söyle.</p></details><details name="soru"><summary>Ofisimize toplu sipariş verebilir miyiz?</summary><p>Evet. 10 kişi ve üzeri siparişleri Balat ve çevresindeki ofislere biz getiriyoruz. En az bir gün önceden WhatsApp'tan yazman yeterli.</p></details><details name="soru"><summary>Çalışmak için oturabilir miyim?</summary><p>Elbette. Wi-Fi ücretsiz, pencere kenarındaki dört masada priz var. Hafta sonu öğle saatlerinde bilgisayarla oturmayı 90 dakikayla sınırlıyoruz.</p></details><details name="soru"><summary>Evcil hayvanımla gelebilir miyim?</summary><p>Gelebilirsin. Tasmalı köpekler içeride de ağırlanır, su kabını biz veririz.</p></details></div></div>
-</div></section>
+</div><div class="havuz" id="havuz" hidden></div>
+</section>
 
-<section class="yy t" id="yer">
- <img class="ort" src="img/balat.webp" alt="Güneşli bir sabah, Balat'ta renkli evlerin arasında sarı tenteli ahşap kahveci" loading="lazy" width="1024" height="1024" data-foto="dükkânın dışı">
- <div>
+<section class="yer" id="yer"><div class="w">
+ <div class="y1">
   <h2>Balat'ta, yokuşun başında</h2>
   <p>Balat Mahallesi, Fatih, İstanbul. T5 tramvayının Balat durağından yürüyerek gelebilirsin.</p>
-  <ul class="ozl"><li>Ücretsiz Wi-Fi</li><li>Prizli masa</li><li>Köpek dostu</li><li>Temassız ödeme</li></ul>
-  <ul class="saat" id="saat"></ul>
-  <p class="kuc" style="color:inherit">Dini bayramların ilk günü kapalıyız.</p>
   <div class="sat"><a class="btn d" href="https://www.google.com/maps/search/?api=1&query=Balat+Fatih+%C4%B0stanbul">Yol tarifi al</a><a class="btn" data-wa="soru" href="#yer">WhatsApp'tan yaz</a></div>
-  <p>Telefon: <span class="tel">05xx xxx xx xx</span></p>
  </div>
-</section>
+ <div class="y2">
+  <ul class="saat" id="saat"></ul>
+  <p class="kuc">Dini bayramların ilk günü kapalıyız. Telefon: <span class="tel">05xx xxx xx xx</span></p>
+  <ul class="ozl"><li>Ücretsiz Wi-Fi</li><li>Prizli masa</li><li>Köpek dostu</li><li>Temassız ödeme</li></ul>
+ </div>
+ <figure class="y3" id="y3"><img src="img/balat.webp" alt="Balat'ta renkli evlerin arasında sarı tenteli ahşap kahveci" loading="lazy" width="1024" height="1024" data-foto="dükkânın dışı"><i class="gece" aria-hidden="true"></i><canvas id="yag" aria-hidden="true"></canvas><figcaption id="yhava" hidden></figcaption></figure>
+</div></section>
 </main>
 
 <footer><div class="dalga" aria-hidden="true"><i></i><i></i></div><div class="w">
@@ -417,6 +513,8 @@ nav.u1.gor a{font:700 24px/1 Gabarito,sans-serif;padding:17px 0;border-bottom:1p
  <div><h3>İletişim</h3><ul><li><span class="tel">05xx xxx xx xx</span></li><li><a data-wa="soru" href="#yer">WhatsApp</a></li><li><a href="#yer">Adres ve saatler</a></li></ul></div>
  <div class="son"><span>© 2026 Demlik Kahve</span><span>Konsept proje. Tasarım ve yazılım: Ajans Deniz</span></div>
 </div></footer>
+
+<div class="dokul" id="dokul" aria-hidden="true"><svg id="dsvg"><path id="dyol"/><path id="dsu"/></svg><b id="dad"></b></div>
 
 <dialog id="pen" aria-label="Ayrıntı"><button class="kap" id="kapat" aria-label="Kapat">×</button><div id="ici"></div></dialog>
 
@@ -430,6 +528,8 @@ nav.u1.gor a{font:700 24px/1 Gabarito,sans-serif;padding:17px 0;border-bottom:1p
 /* ====== İŞLETME BİLGİSİ: müşteri için sadece burası değişir ====== */
 const TEL=''; // 905xxxxxxxxx yazılınca mesajlar doğrudan işletmeye gider; boşken WhatsApp kişi seçtirir
 const SAAT=[[8,23],[7,22],[7,22],[7,22],[7,22],[7,22],[8,23]]; // Pazar'dan başlar: [açılış, kapanış]
+const MASA=12; // kafedeki masa sayısı; her masanın karekodu siteyi ?masa=4 gibi açar
+const KAPALI=['2027-03-09','2027-05-16']; // kapalı günler: yıl-ay-gün (dini bayramların ilk günü)
 const KAT=[ // [ad, açıklama, fiyat, görsel, V: vegan K: kafeinsiz, seçenekler, alerjen]; ilk 3 ürün büyük kart olur
  {id:'sicak',ad:'Sıcak',renk:'var(--saf)',urun:[
   ['Latte','Çift espresso, ipek gibi süt',140,'latte','','bsd','Süt'],
@@ -486,6 +586,50 @@ const GUN=[ // hakkımızda: dükkânın bir günü [saat, klip, zemin, başlık
  {s:22,k:'gece',z:'#1E100D',b:'Dükkân kapanır, burası kapanmaz',m:'Işığı kısar, sandalyeleri toplarız. Yarının siparişini şimdiden yazabilirsin, sabah hazır olur.',d:['Siparişini hazırla','#menu']}];
 const VITRIN=[['sicak',0,'Sıcak'],['soguk',0,'Soğuk'],['tatli',0,'Tatlı']];
 /* ================================================================ */
+/* dil: metinler Türkçe yazılır, EN sözlüğündeki karşılığıyla değişir; WhatsApp mesajı hep Türkçe gider */
+const DQ=new URLSearchParams(location.search).get('dil');try{if(DQ)localStorage.setItem('demlik-dil',DQ)}catch(e){}
+const EN_MI=(DQ||(()=>{try{return localStorage.getItem('demlik-dil')}catch(e){}})())==='en',BOLGE=EN_MI?'en-GB':'tr-TR',EK=EN_MI?'\n(Müşteri İngilizce konuşuyor)':'';
+const EN={
+'Menüye geç':'Skip to menu','Menü':'Menu','Atölyeler':'Workshops','Hakkımızda':'About','Sorular':'Questions','İletişim':'Contact','Gel-al sipariş':'Order pickup','Menüyü aç':'Open menu','Menüyü kapat':'Close menu','Ana menü':'Main menu','Demlik, sayfanın başı':'Demlik, top of page','Bir günümüz':'Our day',
+'Canın ne çekiyor?':'What are you craving?',"Balat'ta mahalle kahvecisi. WhatsApp'tan sipariş ver, geldiğinde hazır olsun.":'Your neighbourhood coffee shop in Balat. Order on WhatsApp and it will be ready when you arrive.','Ne istersin':'What would you like','Sıcak':'Hot','Soğuk':'Cold','Tatlı':'Sweet','Tatlı ve kahvaltı':'Sweets and breakfast','Siparişe ekle':'Add to order','Tüm menü':'Full menu',
+'Sipariş nasıl verilir':'How to order','Seç':'Choose','Gönder':'Send','Teslim al':'Pick up','Menüden ürünü, boyunu ve sütünü belirle.':'Pick your item, size and milk from the menu.',"Siparişin hazır mesaj olarak WhatsApp'ta açılır.":'Your order opens in WhatsApp as a ready message.','İçecekler 10, kahvaltı 20 dakikada hazır. Ödeme kasada.':'Drinks take 10 minutes, breakfast 20. Pay at the counter.',
+'Vegan':'Vegan','Kafeinsiz':'Decaf','Kafeinsiz ':'Decaf','Fiyatlara KDV dahildir, servis ücreti yoktur.':'Prices include VAT, no service charge.','Alerjen tablosunu aç':'Open the allergen table','Alerjen tablosu':'Allergen table','Kararsız mısın? Üç soruda kahveni bulalım.':'Not sure? Find your coffee in three questions.','Teste başla':'Start the quiz',
+'Türk kahvesi':'Turkish coffee','Filtre kahve':'Filter coffee','Sıcak çikolata':'Hot chocolate','Demli çay':'Turkish tea','Buzlu latte':'Iced latte','Cold brew tonik':'Cold brew tonic','Ev limonatası':'House lemonade','Buzlu Americano':'Iced Americano','Buzlu karamel latte':'Iced caramel latte','Buzlu mocha':'Iced mocha','Buzlu matcha':'Iced matcha','Çilekli limonata':'Strawberry lemonade','Buzlu şeftali çayı':'Iced peach tea','Hibiskus serinliği':'Hibiscus cooler','Demlik kahvaltısı':'Demlik breakfast','Çikolatalı kurabiye':'Chocolate cookie','Bademli brownie':'Almond brownie','Tereyağlı simit':'Buttered simit',
+'Çift espresso, ipek gibi süt':'Double espresso, silky milk','Bakır cezvede, ağır ateşte':'Brewed slowly in a copper pot','Yoğun süt köpüğü, üstüne kakao':'Thick milk foam, cocoa on top','Taze çekilir, sipariş üzerine demlenir':'Freshly ground, brewed to order','Kısa, yoğun, kalın kremalı':'Short, intense, thick crema','Espresso ve az süt, küçük bardakta':'Espresso with a little milk in a small glass','Espresso, bitter çikolata, süt':'Espresso, dark chocolate, milk','Taş değirmende öğütülmüş yeşil çay':'Stone-ground green tea','Bitter çikolata, eritilmiş':'Melted dark chocolate','Sütle ağır ağır pişer, bol tarçınlı':'Creamy orchid-root milk drink with lots of cinnamon','İnce belli bardakta':'Served in a tulip glass','Soğuk süt, üstüne sıcak espresso':'Cold milk with hot espresso on top','18 saat demleme, tonik, portakal':'Steeped for 18 hours, tonic, orange','Her sabah sıkılır, taze naneli':'Squeezed every morning, fresh mint','Çift espresso, bol buz':'Double espresso, plenty of ice','Dibinde ev yapımı karamel':'Homemade caramel at the bottom','Bitter çikolata, süt, espresso':'Dark chocolate, milk, espresso','Süt üstüne çırpılmış matcha':'Whisked matcha over milk','Çilek püresi, limon, nane':'Strawberry puree, lemon, mint','Demleme çay, taze şeftali dilimleri':'Brewed tea with fresh peach slices','Soğuk demlenmiş hibiskus, limon':'Cold-brewed hibiscus, lemon','Üstü yanık, içi akışkan':'Burnt top, molten centre','Simit, peynir, bal kaymak, zeytin':'Simit, cheese, honey and clotted cream, olives','Espressoya batırılmış, alkolsüz':'Dipped in espresso, no alcohol','Fırından ılık çıkar':'Served warm from the oven','Islak dokulu, bol çikolatalı':'Fudgy, full of chocolate','Kaşar ya da zeytin ezmesiyle':'With kashar cheese or olive paste',
+'Boy':'Size','Orta':'Medium','Büyük':'Large','Süt':'Milk','Tam yağlı süt':'Whole milk','Laktozsuz süt':'Lactose-free milk','Yulaf sütü':'Oat milk','Badem sütü':'Almond milk','Çekirdek':'Beans','Klasik':'Classic','Şeker':'Sugar','Ücrete dahil':'Included in the price',"Balat'ta renkli evlerin arasında sarı tenteli ahşap kahveci":'Wooden coffee shop with a yellow awning among the colourful houses of Balat','Sade':'No sugar','Az şekerli':'A little','Şekerli':'Sweet','Tek':'Single','Çift':'Double','İç malzeme':'Filling','Kaşar':'Kashar cheese','Zeytin ezmesi':'Olive paste','Azalt':'Fewer','Artır':'More','Alerjen:':'Allergens:','Kapat':'Close','Ayrıntı':'Details','Ekle':'Add',
+'soya':'soy','yumurta':'egg','gluten':'gluten','susam':'sesame','badem':'almond','Gluten':'Gluten','Badem':'Almond','Yulaf (gluten)':'Oat (gluten)','bildirilmesi gereken alerjen yok':'no declarable allergens','Yok':'None',
+'Siparişin':'Your order','Nerede içeceksin?':'Where will you have it?','Gel-al':'Pickup','Masadayım':"I'm at a table",'Masa numaran':'Your table number','Ne zaman alacaksın?':'When will you pick it up?','10 dakika sonra':'In 10 minutes','20 dakika sonra':'In 20 minutes','30 dakika sonra':'In 30 minutes','1 saat sonra':'In 1 hour','Sipariş notu':'Order note','Örneğin: az buzlu, alerjim var':'For example: light ice, I have an allergy',"WhatsApp'tan gönder":'Send on WhatsApp',
+"Ödeme kasada. Mesaj WhatsApp'ta açılır, göndermeden önce kontrol edebilirsin.":'Pay at the counter. The message opens in WhatsApp, you can check it before sending.',"Şu an kapalıyız, siparişini açılışa hazırlarız. Ödeme kasada. Mesaj WhatsApp'ta açılır, göndermeden önce kontrol edebilirsin.":'We are closed now, your order will be ready at opening. Pay at the counter. The message opens in WhatsApp, you can check it before sending.',"Bugün mutfak kapandı, siparişini açılışa hazırlarız. Ödeme kasada. Mesaj WhatsApp'ta açılır, göndermeden önce kontrol edebilirsin.":'The kitchen is closed for today, your order will be ready at opening. Pay at the counter. The message opens in WhatsApp, you can check it before sending.','Yol tarifi':'Directions',
+'Kahveni al, bir şeyler yap':'Grab a coffee, make something','Her çarşamba akşamı ve cumartesi sabahı. En fazla 8 kişi, deneyim gerekmez, malzeme ve içecek dahil.':'Every Wednesday evening and Saturday morning. Up to 8 people, no experience needed, materials and a drink included.','Atölye seç':'Choose a workshop','6 kişiden kalabalık mısınız? Masayı size kapatalım.':'More than 6 of you? The table can be all yours.','Grup için yaz':'Write to us for a group','Kupa boş, fırça sende':'Blank mug, your brush',
+'Kil heykel':'Clay sculpture','Kupa boyama':'Mug painting','Tuval boyama':'Canvas painting','Cam boyama':'Glass painting','Mozaik bardak altlığı':'Mosaic coasters','Latte art':'Latte art',
+'Kendi kendine kuruyan kille küçük bir büst ya da hayvan figürü yap. Aletleri tutmayı ve yüzü kurmayı adım adım gösteriyoruz.':'Shape a small bust or animal from air-dry clay. We show you step by step how to hold the tools and build a face.','Beyaz seramik kupanı fırça ve sır altı boyayla istediğin gibi boya. Biz fırınlarız, bir hafta sonra kafeden alırsın.':'Paint a white ceramic mug any way you like with underglaze colours. We fire it, you collect it from the café a week later.','Akrilikle bir natürmort ya da kendi seçtiğin resmi yap. Eskizden son kata kadar birlikte ilerliyoruz.':'Paint a still life or a picture of your choice in acrylics. We go together from sketch to final layer.','Vitray boyasıyla pencerene asacağın bir cam yap. Önce siyah konturu çeker, sonra içini ışık geçiren renklerle doldurursun.':'Make a glass piece to hang in your window. Draw the black outline first, then fill it with translucent colours.','Küçük seramik taşları tek tek dizerek iki bardak altlığı yap. Sabırlı, sohbeti bol bir atölye.':'Make two coasters by laying small ceramic tiles one by one. A patient workshop with plenty of chat.','Sütü doğru köpürtmeyi, kalp ve yaprak desenini barista ile makine başında öğren. Herkes en az iki fincan döker, içtiği kendi eseri olur.':'Learn to steam milk and pour hearts and leaves at the machine with our barista. Everyone pours at least two cups and drinks their own work.',
+'Dahil: kil ve aletler, önlük, bir içecek.':'Included: clay and tools, apron, one drink.','Dahil: 30x40 tuval ve boyalar, önlük, bir içecek.':'Included: 30x40 canvas and paints, apron, one drink.','Dahil: cam ve vitray boyası, askı ipi, bir içecek.':'Included: glass and glass paint, hanging cord, one drink.','Dahil: iki altlık ve taşlar, yapıştırıcı ve derz, bir içecek.':'Included: two coasters and tiles, glue and grout, one drink.','Dahil: çekirdek ve süt, barista eşliği, döktüğün kahveler.':'Included: beans and milk, a barista by your side, the coffees you pour.',
+'Kil ve aletler':'Clay and tools','Önlük':'Apron','Bir içecek':'One drink','Bir kupa ve boyalar':'One mug and paints','Fırınlama':'Firing','30x40 tuval ve boyalar':'30x40 canvas and paints','Cam ve vitray boyası':'Glass and glass paint','Askı ipi':'Hanging cord','İki altlık ve taşlar':'Two coasters and tiles','Yapıştırıcı ve derz':'Glue and grout','Çekirdek ve süt':'Beans and milk','Barista eşliği':'A barista by your side','Döktüğün kahveler':'The coffees you pour',
+'Bana ilham ver':'Inspire me','Temizle':'Clear','Resmini indir':'Save picture','Bu kupayı yapmaya gel':'Come make this mug','Yerini ayır':'Book your place','Dahil:':'Included:','Gününü seç':'Pick your day','Adın soyadın':'Your name','Adını yazar mısın?':'Could you write your name?',"WhatsApp'tan yer ayır":'Book on WhatsApp','Yerin, biz onaylayınca kesinleşir. Ödeme atölye günü kasada.':'Your place is confirmed once we reply. Pay at the counter on the day.','Mesajın hazır.':'Your message is ready.','WhatsApp açılmadıysa buraya dokun.':'Tap here if WhatsApp did not open.','Kişi azalt':'Fewer people','Kişi artır':'More people','Boya takımı':'Paint set','Fırça':'Brush','Silgi':'Eraser','Kırmızı boya':'Red paint','Safran boya':'Saffron paint','Yeşil boya':'Green paint','Mavi boya':'Blue paint','Pembe boya':'Pink paint','Kahve boya':'Brown paint','Limon damgası':'Lemon stamp','Çiçek damgası':'Flower stamp','Kedi damgası':'Cat stamp','Nazar boncuğu damgası':'Evil eye stamp','Boyanabilen beyaz kupa':'Paintable white mug',
+"Demlik'te bir gün":'A day at Demlik','Günün saatleri':'Hours of the day','Kapıyı kedi açtırır':'The cat opens the door','Filtre kahve acele sevmez':'Filter coffee takes its time','Masalar boyaya bulanır':'Paint gets everywhere','İkindide yer bulunur':'Afternoons have room','Dükkân kapanır, burası kapanmaz':'The shop closes, this page stays open',
+'Kepenk kalkar, makine ısınır. Sokağın kedisi bizden önce gelmiştir, mamasını almadan yerinden kalkmaz.':'The shutter goes up, the machine warms up. The street cat is here before us and will not move until breakfast is served.','Sen isteyince öğütülür, sen beklerken demlenir. Dört dakika sürer, o arada iki laf ederiz.':'Ground when you ask, brewed while you wait. It takes four minutes, just enough for a chat.','Cumartesi sabahı kahveler gelir, fırçalar çıkar. En fazla sekiz kişi, yanlış yapmak serbest.':'On Saturday morning the coffees arrive and the brushes come out. Eight people at most, mistakes welcome.','Kalabalık dağılır, pencere kenarı boşalır. Kahven masana gelir, fincanı kimse elinden almaz.':'The crowd thins and the window seats open up. Your coffee comes to the table and nobody rushes you.','Işığı kısar, sandalyeleri toplarız. Yarının siparişini şimdiden yazabilirsin, sabah hazır olur.':"We dim the lights and stack the chairs. Send tomorrow's order now, it will be ready in the morning.",'Atölyelere bak':'See the workshops','Siparişini hazırla':'Prepare your order',
+'Aklına ne takıldı?':'Something on your mind?','Bir soruya dokun, demlik cevabını döksün. Listede yoksa':'Tap a question and the teapot pours the answer. Not on the list?',"WhatsApp'tan sor":'Ask on WhatsApp',
+'Siparişim ne kadar sürede hazır olur?':'How long does my order take?',"İçecekler yaklaşık 10 dakikada, kahvaltı tabağı 20 dakikada hazır olur. Yoğun saatlerde süreyi WhatsApp'tan yazarız.":'Drinks take about 10 minutes, the breakfast plate 20. At busy times we tell you the wait on WhatsApp.','Ödemeyi nasıl yapıyorum?':'How do I pay?','Ödeme teslim alırken kasada yapılır. Nakit, banka kartı, kredi kartı ve temassız ödeme geçerlidir.':'Pay at the counter when you collect. Cash, debit card, credit card and contactless are all fine.','Atölyelere katılmak için deneyim gerekiyor mu?':'Do I need experience for the workshops?','Hayır, hepsi başlangıç seviyesinde. Malzemeler ve içecekler ücrete dahil, yanında bir şey getirmene gerek yok.':'No, they are all for beginners. Materials and drinks are included, you do not need to bring anything.','Yaptığım parçayı eve götürebilir miyim?':'Can I take my piece home?','Evet, yaptığın her şey senin. Tuval, heykel, cam ve mozaik aynı gün seninle gelir. Kupalar fırınlanır, bir hafta sonra kafeden alırsın.':'Yes, everything you make is yours. Canvas, sculpture, glass and mosaic go home with you the same day. Mugs are fired, you collect them a week later.','Atölye kaydımı iptal edebilir miyim?':'Can I cancel my workshop?','Evet. Ön ödeme almıyoruz. Gelemeyeceksen en geç 24 saat önce yaz, yerini bekleyen birine verelim ya da seni başka bir tarihe geçirelim.':'Yes. We take no deposit. If you cannot come, write to us at least 24 hours before and we will move you to another date.','Masa ayırtmam gerekiyor mu?':'Do I need to book a table?',"Hafta içi genellikle gerekmez. Hafta sonu 5 kişi ve üzeri geleceksen WhatsApp'tan yazmanı öneririz, masanı 15 dakika tutarız.":'Usually not on weekdays. For 5 or more people at the weekend, write to us on WhatsApp. We hold the table for 15 minutes.','Bitkisel ve laktozsuz süt var mı?':'Do you have plant and lactose-free milk?','Var. Laktozsuz süt için fark almıyoruz, yulaf ve badem sütü 25 ₺ ekler. Sütlü bir içeceğe dokunduğunda süt seçeneğini görürsün.':'Yes. Lactose-free milk is free of charge, oat and almond milk add 25 ₺. Tap a milk drink to see the options.','Alerjim var, neye dikkat etmeliyim?':'I have an allergy, what should I know?','Her ürünün detayında içerdiği alerjenler yazar. Mutfağımızda süt, gluten, yumurta, susam, soya ve kuruyemiş birlikte kullanılır; bu yüzden iz miktarda bulaşma olabilir. Ciddi bir alerjin varsa sipariş vermeden bize söyle.':'Each item lists its allergens. Our kitchen handles milk, gluten, egg, sesame, soy and nuts together, so traces are possible. If your allergy is serious, tell us before you order.','Ofisimize toplu sipariş verebilir miyiz?':'Can we order for our office?',"Evet. 10 kişi ve üzeri siparişleri Balat ve çevresindeki ofislere biz getiriyoruz. En az bir gün önceden WhatsApp'tan yazman yeterli.":'Yes. We deliver orders for 10 or more people to offices in and around Balat. Write to us on WhatsApp at least a day before.','Çalışmak için oturabilir miyim?':'Can I sit and work?','Elbette. Wi-Fi ücretsiz, pencere kenarındaki dört masada priz var. Hafta sonu öğle saatlerinde bilgisayarla oturmayı 90 dakikayla sınırlıyoruz.':'Of course. Wi-Fi is free and four window tables have sockets. At weekend lunchtimes we limit laptops to 90 minutes.','Evcil hayvanımla gelebilir miyim?':'Can I bring my pet?','Gelebilirsin. Tasmalı köpekler içeride de ağırlanır, su kabını biz veririz.':'Yes. Dogs on a lead are welcome inside, the water bowl is on us.',
+"Balat'ta, yokuşun başında":'In Balat, at the top of the hill','Balat Mahallesi, Fatih, İstanbul. T5 tramvayının Balat durağından yürüyerek gelebilirsin.':'Balat, Fatih, Istanbul. You can walk from the Balat stop on the T5 tram.','Yol tarifi al':'Get directions',"WhatsApp'tan yaz":'Write on WhatsApp','Dini bayramların ilk günü kapalıyız. Telefon:':'Closed on the first day of religious holidays. Phone:','Ücretsiz Wi-Fi':'Free Wi-Fi','Prizli masa':'Tables with sockets','Köpek dostu':'Dog friendly','Temassız ödeme':'Contactless payment','Pazartesi - Cuma':'Monday - Friday','Cumartesi ve Pazar':'Saturday and Sunday',
+"Balat'ta her sabah taze kahve, günlük tatlı ve sıcak simit.":'Fresh coffee, daily sweets and warm simit every morning in Balat.','Keşfet':'Explore','Yardım':'Help','Sık sorulan sorular':'Frequently asked questions','Gizlilik ve KVKK':'Privacy','Adres ve saatler':'Address and hours','Konsept proje. Tasarım ve yazılım: Ajans Deniz':'Concept project. Design and code: Ajans Deniz',
+'Salep havası':'Salep weather','Sıcak çikolata havası':'Hot chocolate weather','Latte havası':'Latte weather','Buzlu latte havası':'Iced latte weather','Limonata havası':'Lemonade weather',
+'Sıcak mı, soğuk mu?':'Hot or cold?','Sıcacık':'Warm','Elimi ısıtsın':'To warm my hands','Buz gibi':'Ice cold','Beni ayıltsın':'To wake me up','Tadı nasıl olsun?':'How should it taste?','Yumuşak':'Smooth','Bol sütlü, köpüklü':'Milky and foamy','Sert':'Strong','Güçlü, belirgin tat':'Bold, clear taste','Biraz şımarayım':'A little treat','Kahvesiz':'No coffee','Bugün kafein yok':'No caffeine today','Yanına ne koyalım?':'Something on the side?','Tatlı bir şey':'Something sweet','Tuzlu bir şey':'Something savoury','Yalnız içecek':'Just the drink','Senin kahven':'Your coffee','Senin içeceğin':'Your drink','Baştan':'Start again','Senin kahven hangisi?':'Which coffee is yours?',
+'Çift espresso, ipek gibi süt. Yumuşak başlar, uzun kalır.':'Double espresso, silky milk. Starts soft, stays long.','Bakır cezvede, ağır ateşte. Kısa ama lafı uzatır.':'Brewed slowly in copper. Short, but the chat runs long.','Espressonun bitter çikolatayla buluşmuş hâli.':'Espresso meets dark chocolate.','Sütle ağır ağır pişer, tarçını bol olur.':'Slowly cooked with milk, plenty of cinnamon.','Soğuk süt, üstüne sıcak espresso. Karıştırmak sana kalmış.':'Cold milk, hot espresso on top. Stirring is up to you.','Çift espresso, bol buz. Araya süt girmez.':'Double espresso, plenty of ice. No milk in between.','Dibindeki karamel ev yapımı, son yudum en iyisi.':'Homemade caramel at the bottom, the last sip is the best.','Her sabah sıkılır, nanesi taze.':'Squeezed every morning, with fresh mint.',
+'Ürün':'Item','İçerdiği alerjen':'Allergens','Mutfağımızda süt, gluten, yumurta, susam, soya ve kuruyemiş birlikte kullanılır. İz miktarda bulaşma olabilir; ciddi alerjin varsa sipariş vermeden bize söyle.':'Our kitchen handles milk, gluten, egg, sesame, soy and nuts together. Traces are possible; if your allergy is serious, tell us before you order.','Yulaf sütü gluten izi, badem sütü kuruyemiş içerir.':'Oat milk has traces of gluten, almond milk contains nuts.',
+'Bu site üyelik istemez, reklam ya da takip çerezi kullanmaz.':'This site needs no account and uses no advertising or tracking cookies.','Hangi bilgiyi işliyoruz?':'What do we process?','Sipariş listen yalnızca kendi tarayıcında tutulur, bize gönderilmez.':'Your order list stays in your own browser, it is not sent to us.',"Atölye formuna yazdıkların sitede saklanmaz. WhatsApp'ta hazır mesaj olarak açılır ve ancak sen gönderirsen bize ulaşır.":'What you write in the workshop form is not stored. It opens as a WhatsApp message and reaches us only if you send it.',"Yazı tipleri Google Fonts'tan, Balat'ın hava durumu Open-Meteo'dan yüklenir; bu sırada IP adresin bu servislere iletilir.":'Fonts load from Google Fonts and the Balat weather from Open-Meteo; your IP address is shared with these services when they load.','Ne için kullanıyoruz?':'What do we use it for?','Gönderdiğin ad, telefon ve sipariş bilgisini yalnızca siparişini ya da atölye kaydını yerine getirmek için kullanırız.':'We use the name, phone and order you send only to prepare your order or workshop booking.','Hakların':'Your rights',"6698 sayılı Kanun'un 11. maddesine göre verilerine erişme, düzeltme ve silinmesini isteme hakkın var. Bunun için WhatsApp'tan bize ulaşabilirsin.":'Under Article 11 of Turkish Law No. 6698 you can ask to see, correct or delete your data. Write to us on WhatsApp.'};
+const GEN={pazar:'Sunday',pazartesi:'Monday','salı':'Tuesday','çarşamba':'Wednesday','perşembe':'Thursday',cuma:'Friday',cumartesi:'Saturday','bugün':'today','yarın':'tomorrow'},HEN={'karlı':'snowy','yağmurlu':'rainy','sisli':'foggy','bulutlu':'cloudy','güneşli':'sunny','açık':'clear'};
+const KEN=[ // değişken sayı içeren cümleler
+ [/^Açık, kapanış (.+)$/,m=>'Open until '+m[1]],[/^Kapalı, açılış (?:(\S+) )?(\d\d\.\d\d)$/,m=>'Closed, opens '+(m[1]?GEN[m[1]]+' ':'')+m[2]],
+ [/^(bugün|yarın|\S+) (\d\d\.\d\d), açılışta$/,m=>`${GEN[m[1]]} ${m[2]}, at opening`],[/^(bugün|yarın|\S+) (\d\d\.\d\d) açılışından 30 dakika sonra$/,m=>`${GEN[m[1]]} ${m[2]}, 30 minutes after opening`],
+ [/^Atölye: (.+), (.+)\. Yerini ayır$/,m=>`Workshop: ${T(m[1])}, ${m[2]}. Book your place`],[/^(\d+) ürün, (.+)$/,m=>`${m[1]} item${m[1]>1?'s':''}, ${m[2]}`],[/^(\d+) kişi$/,m=>`${m[1]} ${m[1]>1?'people':'person'}`],
+ [/^(\d+) dakika, kişi başı (.+)$/,m=>`${m[1]} minutes, ${m[2]} per person`],[/^Ekle, (.+)$/,m=>'Add, '+m[1]],[/^Siparişe ekle, (.+)$/,m=>'Add to order, '+m[1]],[/^İkisini ekle, (.+)$/,m=>'Add both, '+m[1]],
+ [/^Yanına (.+)\?$/,m=>`Add ${({'demli çay':'Turkish tea','çikolatalı kurabiye':'a chocolate cookie','San Sebastian':'San Sebastian'})[m[1]]||m[1]}?`],[/^Soru (\d) \/ 3$/,m=>`Question ${m[1]} / 3`],[/^Masa (\d+)$/,m=>'Table '+m[1]],
+ [/^Masa (\d+), hoş geldin\..+$/,m=>`Table ${m[1]}, welcome. Choose from the menu, send it on WhatsApp and we will bring it over.`],[/^Balat şu an (-?\d+) derece, (.+)$/,m=>`Balat right now: ${m[1]}°C, ${HEN[m[2]]}`],[/^Saat (\S+)(?:, (.+)|\.)$/,m=>m[2]?`${m[1]}, ${T(m[2])}`:m[1]+'.'],[/^şimdi (.+)$/,m=>'now '+m[1]],
+ [/^(.+) ekle(?:, siparişte (\d+))?$/,m=>`Add ${T(m[1])}`+(m[2]?`, ${m[2]} in your order`:'')],[/^(.+) (azalt|artır)$/,m=>`${m[2]==='azalt'?'Fewer':'More'}: ${T(m[1])}`],[/^(.+) atölyesinden bir an$/,m=>T(m[1])+' workshop'],[/^(.+) atölyesi$/,m=>T(m[1])+' workshop'],[/^(.+) (\+\d+ ₺)$/,m=>T(m[1])+' '+m[2]],
+ [/^(.+[.\?!]) Yanına da (.+)\.$/,m=>`${T(m[1])} With ${/simit/.test(m[2])?'a buttered simit':'a slice of San Sebastian'} on the side.`],[/^(.+)\.$/,m=>EN[m[1]]&&EN[m[1]]+'.'],
+ [/^[^.]+, [^.]+$/,m=>{const p=m[0].split(', '),q=p.map(x=>EN[x]||EN[x[0].toLocaleUpperCase('tr')+x.slice(1)]);return q.every(Boolean)?q.join(', ').toLowerCase():null}]];
+const T=s=>{if(!EN_MI)return s;const d=s.trim().replace(/\s+/g,' ');if(!d)return s;let y=EN[d];if(!y)for(const [r,f] of KEN){const m=r.exec(d);if(m&&(y=f(m)))break}if(!y){const b=EN[d[0].toLocaleUpperCase('tr')+d.slice(1)];if(b)y=b.toLowerCase()}return y?s.replace(s.trim(),()=>y):s};
+
 const $=i=>document.getElementById(i),tl=n=>n.toLocaleString('tr-TR')+' ₺',sa=h=>String(h).padStart(2,'0')+'.00';
 const wa=m=>'https://wa.me/'+TEL+'?text='+encodeURIComponent(m);
 const H={};KAT.forEach(k=>k.urun.forEach(u=>H[u[0]]={ad:u[0],ac:u[1],fy:u[2],f:u[3],et:u[4]||'',se:u[5]||'',al:u[6]||'',k}));
@@ -494,18 +638,24 @@ const coz=a=>{const [ad,...s]=a.split('|'),u=H[ad];if(!u||s.length!==u.se.length
 const kac=ad=>Object.entries(sepet).reduce((t,[a,m])=>t+(a.split('|')[0]===ad?m:0),0);
 const arti='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>';
 let sepet={},acik=false,suz='',vit=0,al='',nt='';
+let masa=+(new URLSearchParams(location.search).get('masa')||0);if(!(masa>=1&&masa<=MASA))masa=0; // karekod adresi: ?masa=4
+let yerde=masa>0;
 try{const s=JSON.parse(localStorage.getItem('demlik')||'{}');for(const a in s)if(coz(a)&&s[a]>0)sepet[a]=Math.min(20,s[a]|0)}catch(e){}
 
 document.querySelectorAll('[data-wa]').forEach(a=>a.href=wa(a.dataset.wa==='grup'?'Merhaba, grubumuz için atölye ayarlamak istiyoruz.\nKişi sayısı: \nİstediğimiz atölye: ':'Merhaba, bir sorum var: '));
 
 /* açık mı? (İstanbul saati) */
 const simdi=()=>new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Istanbul'}));
-let acikmi=true,acilis='';
+let acikmi=true,acilis='',kalan=0; // kalan: kapanışa kaç dakika var
+const gunK=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,saatK=d=>KAPALI.includes(gunK(d))?null:SAAT[d.getDay()];
+const GADI=['pazar','pazartesi','salı','çarşamba','perşembe','cuma','cumartesi'];
 function durum(){
- const p=simdi(),g=p.getDay(),s=p.getHours(),[a,b]=SAAT[g],d=$('durum'),ac=s>=a&&s<b;
- acikmi=ac;acilis=(s<a?'bugün ':'yarın ')+sa(s<a?a:SAAT[(g+1)%7][0]);
+ const p=simdi(),g=p.getDay(),s=p.getHours()+p.getMinutes()/60,b=saatK(p),d=$('durum'),ac=!!b&&s>=b[0]&&s<b[1];
+ acikmi=ac;kalan=ac?Math.round((b[1]-s)*60):0;
+ let i=b&&s<b[0]?0:1,q;for(;i<9;i++){q=new Date(p.getFullYear(),p.getMonth(),p.getDate()+i);if(saatK(q))break}
+ const ne=sa(saatK(q)[0]);acilis=(i===0?'bugün ':i===1?'yarın ':GADI[q.getDay()]+' ')+ne;
  d.className='durum'+(ac?' acik':'');
- d.lastElementChild.textContent=ac?'Açık, kapanış '+sa(b):'Kapalı, açılış '+sa(s<a?a:SAAT[(g+1)%7][0]);
+ d.lastElementChild.textContent=ac?'Açık, kapanış '+sa(b[1]):'Kapalı, açılış '+(i>1?GADI[q.getDay()]+' ':'')+ne;
  const G=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
  const B=[];[1,2,3,4,5,6,0].forEach(i=>{const s=sa(SAAT[i][0])+'-'+sa(SAAT[i][1]),x=B[B.length-1];x&&x.s===s?x.g.push(i):B.push({s,g:[i]})}); // aynı saatli günler tek satır
  $('saat').innerHTML=B.map(({s,g:x})=>`<li${x.includes(g)?' class="b"':''}><span>${G[x[0]]}${x.length>1?(x.length>2?' - ':' ve ')+G[x[x.length-1]]:''}</span><span>${s}</span></li>`).join('');
@@ -513,17 +663,18 @@ function durum(){
 durum();setInterval(durum,60000);
 
 /* zemin rengi ve üst bar, ekrandaki bölüme göre yumuşakça değişir */
-const ZEM={atolye:'#FCEEEB',hakkimizda:'#FFF5DB',sss:'#FFFFFF',yer:'#BFD9EA'},TON=['#FFF5DB','#EDF5FA','#FCEEEB'];
+const ZEM={atolye:'#FCEEEB',hakkimizda:'#FFF5DB',sss:'#F6B21A',yer:'#BFD9EA'},TON=['#FFF5DB','#EDF5FA','#FCEEEB'];
 let bolge='vit',kat=0;
 function zemin(){
  const h=document.documentElement.style,ust=bolge==='vit'; // --bg: sayfa zemini, --ust: üst bar
- const z=ZEM[bolge]||TON[kat];h.setProperty('--bg',z);h.setProperty('--ust',ust?V[vit].k.renk:z);h.setProperty('--dem',ust&&vit===0?'#fff':'var(--saf)');
+ const z=ZEM[bolge]||TON[kat];h.setProperty('--bg',z);h.setProperty('--ust',ust?V[vit].k.renk:z);h.setProperty('--dem',(ust&&vit===0)||bolge==='sss'?'#fff':'var(--saf)');
  const a=document.querySelector(`#nav a[href="#${bolge}"]`),p=$('hap');
  document.querySelectorAll('#nav a').forEach(x=>x===a?x.setAttribute('aria-current','true'):x.removeAttribute('aria-current'));
  p.style.opacity=a?1:0;if(a){p.style.width=a.offsetWidth+'px';p.style.transform=`translateX(${a.offsetLeft}px)`}
 }
 
 /* vitrin */
+let kaynak=null,ucus=null;
 const V=VITRIN.map(([k,i,t])=>({t,k:KAT.find(x=>x.id===k),u:H[KAT.find(x=>x.id===k).urun[i][0]]}));
 $('sahne').innerHTML=V.map((v,i)=>`<img src="img/h_${v.u.f}.webp" alt="${v.u.ad}" width="1000" height="1000"${i?'':' fetchpriority="high"'}>`).join('');
 $('sec').innerHTML=V.map((v,i)=>`<button role="radio" id="v${i}">${v.t}</button>`).join('');
@@ -538,13 +689,13 @@ function goster(i,yer){ // yeni renk, basılan düğmeden döküle döküle yay�
   const an=e=>{const q=e.getBoundingClientRect(),c=(x-q.left)+'px '+(y-q.top)+'px';return e.animate([{clipPath:`circle(0px at ${c})`},{clipPath:`circle(${Math.hypot(innerWidth,innerHeight)}px at ${c})`}],{duration:900,easing:'cubic-bezier(.5,0,.3,1)',fill:'both'})};
   an(d);const a=an(I[i]);clearTimeout(goster.z);goster.z=setTimeout(()=>{bit();a.cancel()},920);
  }else bit();
+ ucus?.(V[i].k.id);
  [...$('sec').children].forEach((e,j)=>{e.setAttribute('aria-checked',j===i);e.tabIndex=j===i?0:-1});
  $('bil').innerHTML=`<b>${v.u.ad}, ${tl(v.u.fy)}</b><p>${v.u.ac}.</p>`;zemin();
 }
 $('sec').onclick=e=>{const i=[...$('sec').children].indexOf(e.target.closest('button'));if(i>=0)goster(i,$('v'+i))};
 $('sec').onkeydown=e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(d){e.preventDefault();const n=(vit+d+V.length)%V.length;goster(n,$('v'+n));$('v'+vit).focus()}};
-$('vekle').onclick=()=>hizli(V[vit].u.ad);
-goster(0);
+$('vekle').onclick=()=>{kaynak=$('sahne').children[vit];hizli(V[vit].u.ad)};
 
 /* menü */
 $('cub').innerHTML=KAT.map((k,i)=>`<button data-k="${i}" style="--r:${k.renk}">${k.ad}</button>`).join('')+'<button class="ay" data-s="V">Vegan</button><button data-s="K">Kafeinsiz</button>';
@@ -552,7 +703,7 @@ const cubyaz=()=>document.querySelectorAll('#cub button').forEach(x=>x.setAttrib
 $('cub').onclick=e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.s)suz=suz===b.dataset.s?'':b.dataset.s;else{kat=+b.dataset.k;suz=''}
  $('kats').classList.remove('yeni');menu();void $('kats').offsetWidth;$('kats').classList.add('yeni');zemin();b.scrollIntoView({block:'nearest',inline:'center'});
- const y=$('kats').getBoundingClientRect().top;if(y<100)scrollBy({top:y-136,behavior:'instant'})};
+ const y=$('menu').getBoundingClientRect().top;if(y<0)scrollBy({top:y-72,behavior:'instant'})};
 /* senin kahven hangisi? üç soru, bir öneri */
 const TEST={
  S:[['Sıcak mı, soğuk mu?',[['Sıcacık','Elimi ısıtsın','sicak'],['Buz gibi','Beni ayıltsın','soguk']]],
@@ -571,7 +722,6 @@ function test(){
   $('ici').querySelector('h2').focus({preventScroll:true});$('tek').onclick=()=>{ekle(sade(ad),1);if(v)ekle(sade(y),1);pen.close()};$('tyn').onclick=()=>{c.length=0;soru()}};
  soru();
 }
-$('benim').onclick=test;
 const dug=a=>{const n=kac(a);return `<button class="ek${n?' var':''}" data-e="${a}" aria-label="${a} ekle${n?', siparişte '+n:''}">${n||arti}</button>`};
 const adi=x=>`<button class="ac" data-d="${x.ad}">${x.ad}</button>`;
 const et=u=>(u.et.includes('V')?'<span class="et">Vegan</span>':'')+(u.et.includes('K')?'<span class="et">Kafeinsiz</span>':'');
@@ -579,10 +729,10 @@ function menu(){
  cubyaz();
  $('kats').innerHTML=(suz?KAT:[KAT[kat]]).map(k=>{
   const u=k.urun.map(x=>H[x[0]]).filter(x=>!suz||x.et.includes(suz));if(!u.length)return '';
-  return `<section class="kat" style="--r:${k.renk}" aria-label="${k.ad}">${suz?`<h3 class="kb">${k.ad}</h3>`:''}<div class="urn">${u.map((x,n)=>`<article class="u" style="--n:${n}"><div class="f"><img src="img/${x.f}.webp" alt="${x.ad}" loading="lazy" width="900" height="900" data-foto="${x.ad}"></div>${dug(x.ad)}<h3>${adi(x)}</h3><p>${x.ac}</p><span class="fy">${tl(x.fy)}${et(x)}</span></article>`).join('')}${suz?'':'<button class="tkart" data-test><b>Kararsız mısın? Üç soruda kahveni bulalım.</b><span>Teste başla</span></button>'}</div></section>`}).join('');
+  return `<section class="kat" data-k="${k.id}" style="--r:${k.renk};--st:6" aria-label="${k.ad}">${suz?`<h3 class="kb">${k.ad}</h3>`:''}<div class="urn${!suz&&k.id==='tatli'?' yildiz':''}">${u.map((x,n)=>`<article class="u" style="--n:${n}"><div class="f"><img src="img/${x.f}.webp" alt="${x.ad}" loading="lazy" width="900" height="900" data-foto="${x.ad}"></div>${dug(x.ad)}<h3>${adi(x)}</h3><p>${x.ac}</p><span class="fy">${tl(x.fy)}${et(x)}</span></article>`).join('')}${suz?'':`<button class="tkart${k.id==='tatli'?' g3':u.length%2?'':' g2'}" data-test><b>Kararsız mısın? Üç soruda kahveni bulalım.</b><span>Teste başla</span></button>`}</div></section>`}).join('');
 }
 $('kats').onclick=e=>{
- const d=e.target.closest('[data-d]'),b=e.target.closest('[data-e]');
+ const d=e.target.closest('[data-d]'),b=e.target.closest('[data-e]');kaynak=e.target.closest('.u')?.querySelector('img');
  if(e.target.closest('[data-test]'))test();else if(d)detay(d.dataset.d);else if(b)hizli(b.dataset.e);
 };
 const hizli=ad=>H[ad].se?detay(ad):ekle(ad,1);
@@ -607,7 +757,7 @@ function detay(ad){
 }
 const METIN={
  alerjen:()=>['Alerjen tablosu',`<h2>Alerjen tablosu</h2><p>Mutfağımızda süt, gluten, yumurta, susam, soya ve kuruyemiş birlikte kullanılır. İz miktarda bulaşma olabilir; ciddi alerjin varsa sipariş vermeden bize söyle.</p><table><thead><tr><th>Ürün</th><th>İçerdiği alerjen</th></tr></thead><tbody>${Object.values(H).map(u=>`<tr><td>${u.ad}</td><td>${u.al||'Yok'}</td></tr>`).join('')}</tbody></table><p>Yulaf sütü gluten izi, badem sütü kuruyemiş içerir.</p>`],
- kvkk:()=>['Gizlilik ve KVKK',`<h2>Gizlilik ve KVKK</h2><p>Bu site üyelik istemez, reklam ya da takip çerezi kullanmaz.</p><h3>Hangi bilgiyi işliyoruz?</h3><ul><li>Sipariş listen yalnızca kendi tarayıcında tutulur, bize gönderilmez.</li><li>Atölye formuna yazdıkların sitede saklanmaz. WhatsApp'ta hazır mesaj olarak açılır ve ancak sen gönderirsen bize ulaşır.</li><li>Yazı tipleri Google Fonts'tan yüklenir; bu sırada IP adresin Google'a iletilir.</li></ul><h3>Ne için kullanıyoruz?</h3><p>Gönderdiğin ad, telefon ve sipariş bilgisini yalnızca siparişini ya da atölye kaydını yerine getirmek için kullanırız.</p><h3>Hakların</h3><p>6698 sayılı Kanun'un 11. maddesine göre verilerine erişme, düzeltme ve silinmesini isteme hakkın var. Bunun için WhatsApp'tan bize ulaşabilirsin.</p>`]};
+ kvkk:()=>['Gizlilik ve KVKK',`<h2>Gizlilik ve KVKK</h2><p>Bu site üyelik istemez, reklam ya da takip çerezi kullanmaz.</p><h3>Hangi bilgiyi işliyoruz?</h3><ul><li>Sipariş listen yalnızca kendi tarayıcında tutulur, bize gönderilmez.</li><li>Atölye formuna yazdıkların sitede saklanmaz. WhatsApp'ta hazır mesaj olarak açılır ve ancak sen gönderirsen bize ulaşır.</li><li>Yazı tipleri Google Fonts'tan, Balat'ın hava durumu Open-Meteo'dan yüklenir; bu sırada IP adresin bu servislere iletilir.</li></ul><h3>Ne için kullanıyoruz?</h3><p>Gönderdiğin ad, telefon ve sipariş bilgisini yalnızca siparişini ya da atölye kaydını yerine getirmek için kullanırız.</p><h3>Hakların</h3><p>6698 sayılı Kanun'un 11. maddesine göre verilerine erişme, düzeltme ve silinmesini isteme hakkın var. Bunun için WhatsApp'tan bize ulaşabilirsin.</p>`]};
 document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const [ad,h]=METIN[b.dataset.m]();ac('<div class="metin">'+h+'</div>',ad)});
 
 /* mobil menü */
@@ -618,18 +768,92 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&$('nav').classList.contains(
 
 /* atölyeler */
 {
- const yazi=d=>d.toLocaleDateString('tr-TR',{day:'numeric',month:'long'}),gun=d=>d.toLocaleDateString('tr-TR',{weekday:'long'});
+ const yaziT=d=>d.toLocaleDateString('tr-TR',{day:'numeric',month:'long'}),gunT=d=>d.toLocaleDateString('tr-TR',{weekday:'long'}),yazi=d=>d.toLocaleDateString(BOLGE,{day:'numeric',month:'long'}),gun=d=>d.toLocaleDateString(BOLGE,{weekday:'long'});
  const gunler=k=>{ // atölyenin sıradaki 4 tarihi; her turda çarşamba ve cumartesi yer değiştirir
   const L=[],b=simdi(),N=ATOLYE.length;
   for(let i=0;L.length<4&&i<200;i++){
-   const d=new Date(b.getFullYear(),b.getMonth(),b.getDate()+i),g=d.getDay();if(!ATGUN[g]||(i===0&&b.getHours()>=+ATGUN[g].slice(0,2)-2))continue;
+   const d=new Date(b.getFullYear(),b.getMonth(),b.getDate()+i),g=d.getDay();if(!ATGUN[g]||!saatK(d)||(i===0&&b.getHours()>=+ATGUN[g].slice(0,2)-2))continue;
    const n=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5+3)/7)*2+(g===6?1:0);
    if(((n%N)^(Math.floor(n/N)&1))===k)L.push(d);
   }return L};
  const S=ATOLYE.map((a,k)=>({a,k,G:gunler(k)})).sort((x,y)=>x.G[0]-y.G[0]);
- $('akart').innerHTML=S.map(({a,k,G})=>`<article class="at"><div class="f"><img src="img/${a.f}.webp" alt="${a.ad} atölyesinden bir an" loading="lazy" width="900" height="900" data-foto="${a.ad} atölyesi"><time>${yazi(G[0])}<br>${gun(G[0])} ${ATGUN[G[0].getDay()]}</time></div><h3><button class="ac" data-t="${k}">${a.ad}</button></h3><p>${a.dk} dakika, kişi başı ${tl(a.fy)}</p></article>`).join('');
+ /* tezgâh: soldan atölye seçilir, sağdaki resim fırçayla boyanarak gelir; kupa gerçekten boyanır */
+ const RB=['var(--pem)','#fff','var(--saf)','var(--buz)','#CFE3C4','#F6B21A'];
+ $('ats').innerHTML=S.map(({a,k,G},i)=>`<button class="ar" data-t="${k}" aria-pressed="false" style="--b:${RB[i%6]}"><b>${a.ad}</b><time>${yazi(G[0])}<small>${gun(G[0])} ${ATGUN[G[0].getDay()]}</small></time></button>`).join('');
+ const TZ=$('tzem'),TB=$('tboya'),zc=TZ.getContext('2d'),bc=TB.getContext('2d'),tez=$('tez'),RES={};
+ const resim=f=>RES[f]||(RES[f]=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=`img/${f}.webp`}));
+ const mk=document.createElement('canvas'),ok=document.createElement('canvas');mk.width=mk.height=ok.width=ok.height=900;const mc=mk.getContext('2d'),oc=ok.getContext('2d');
+ let secili=-1,tur=0;
+ async function boyaGel(f,hemen){ // resim, geniş fırça darbeleriyle tuvale gelir
+  const t0=++tur,im=await resim(f);if(!im||t0!==tur)return;
+  if(az||hemen){zc.drawImage(im,0,0,900,900);return}
+  mc.clearRect(0,0,900,900);mc.lineCap='round';mc.lineJoin='round';
+  const Y=[];for(let i=0;i<7;i++)Y.push([i%2?980:-80,20+i*142],[i%2?-80:980,90+i*142]);
+  const B=[...Array(15)].map((_,i)=>[(i-7)*13+(Math.random()-.5)*8,12+Math.random()*14]),top=Y.length-1;let son=0,bas=performance.now();
+  const kare=t=>{if(t0!==tur)return;const p=Math.min(1,(t-bas)/950),e=(p<.5?2*p*p:1-(2-2*p)**2/2)*top;
+   for(let q=son;q<e;q+=.04){const j=Math.min(top-1,Math.floor(q)),u=q-j,v=Math.min(1,u+.05),A=Y[j],C=Y[j+1];
+    B.forEach(([o,w])=>{mc.lineWidth=w;mc.beginPath();mc.moveTo(A[0]+(C[0]-A[0])*u+o*.3,A[1]+(C[1]-A[1])*u+o);mc.lineTo(A[0]+(C[0]-A[0])*v+o*.3,A[1]+(C[1]-A[1])*v+o);mc.stroke()})}
+   son=e;oc.globalCompositeOperation='copy';oc.drawImage(mk,0,0);oc.globalCompositeOperation='source-in';oc.drawImage(im,0,0,900,900);zc.drawImage(ok,0,0);
+   if(p<1)requestAnimationFrame(kare);else zc.drawImage(im,0,0,900,900)};
+  requestAnimationFrame(kare);
+ }
+ /* boya takımı */
+ const RENK=[['Kırmızı','#D8412F'],['Safran','#F2A900'],['Yeşil','#3E8E5A'],['Mavi','#2F6FB5'],['Pembe','#EE8FA0'],['Kahve','#3A1D16']];
+ const DAMGA={
+  limon:(c,r)=>{c.fillStyle=r;c.beginPath();c.ellipse(0,0,34,25,0,0,7);c.fill();c.beginPath();c.moveTo(28,-9);c.quadraticCurveTo(46,-3,46,1);c.quadraticCurveTo(44,6,28,10);c.fill();c.fillStyle='#3E8E5A';c.beginPath();c.ellipse(-30,-21,19,8,.6,0,7);c.fill();c.strokeStyle='rgba(255,255,255,.75)';c.lineWidth=4;c.beginPath();c.arc(-4,4,19,3.5,4.7);c.stroke()},
+  cicek:(c,r)=>{c.fillStyle=r;for(let i=0;i<6;i++){c.save();c.rotate(i*Math.PI/3);c.beginPath();c.ellipse(0,-20,10.5,17,0,0,7);c.fill();c.restore()}c.globalCompositeOperation='destination-out';c.beginPath();c.arc(0,0,10,0,7);c.fill();c.globalCompositeOperation='source-over';c.fillStyle='#F2A900';c.beginPath();c.arc(0,0,8.5,0,7);c.fill()},
+  kedi:(c,r)=>{c.fillStyle=r;c.beginPath();c.moveTo(-31,-34);c.lineTo(-10,-21);c.lineTo(10,-21);c.lineTo(31,-34);c.quadraticCurveTo(37,0,28,15);c.quadraticCurveTo(0,40,-28,15);c.quadraticCurveTo(-37,0,-31,-34);c.fill();c.globalCompositeOperation='destination-out';[-12,12].forEach(x=>{c.beginPath();c.ellipse(x,-2,4.5,6.500,0,0,7);c.fill()});c.beginPath();c.moveTo(-5,10);c.lineTo(5,10);c.lineTo(0,16);c.fill();c.globalCompositeOperation='source-over'},
+  boncuk:(c,r)=>{[[33,r],[23,'#fff'],[16,'#8CC4E8'],[8,'#1c1c2b']].forEach(([y,k])=>{if(k==='#fff'){c.globalCompositeOperation='destination-out'}c.fillStyle=k;c.beginPath();c.arc(0,0,y,0,7);c.fill();c.globalCompositeOperation='source-over'})}};
+ const DAD={limon:'Limon',cicek:'Çiçek',kedi:'Kedi',boncuk:'Nazar boncuğu'};
+ let renk=RENK[0][1],arac='firca',cizim=0,ilk=true;
+ const bas=(ad,x,y,o,r,k)=>{bc.save();bc.translate(x,y);bc.rotate(r||0);bc.scale(o,o);DAMGA[ad](bc,k);bc.restore()};
+ const agz=(u,o)=>445-105*(1-Math.sqrt(Math.max(0,1-.93*u*u)))-13*u+o; // kupanın ağız kavisi; u: -1 sol, 1 sağ
+ const desen=[
+  ()=>{const L=[];[[-.66,70],[-.05,58],[.6,66],[-.36,150],[.28,148],[.86,150],[-.62,226],[0,232],[.58,222]].forEach(([u,o],i)=>L.push(()=>bas('limon',455+u*185,agz(u,o),1.1,(i*1.7)%1.4-.7,'#F2A900')));return L},
+  ()=>{const L=[];['#D8412F','#F2A900','#2F6FB5','#3E8E5A'].forEach((k,n)=>{for(let i=0;i<14;i++)L.push(()=>{bc.strokeStyle=k;bc.lineWidth=20;bc.lineCap='round';bc.beginPath();for(let q=0;q<=5;q++){const u=-1+(i+q/5)/7;bc.lineTo(455+u*192,agz(u,46+n*56)+Math.sin(u*13)*9)}bc.stroke()})});return L},
+  ()=>{const L=[],K=['#D8412F','#2F6FB5','#EE8FA0'];[[-.72,60],[-.16,54],[.42,58],[.88,86],[-.46,138],[.12,136],[.66,152],[-.7,212],[-.14,216],[.4,224]].forEach(([u,o],i)=>L.push(()=>bas('cicek',455+u*185,agz(u,o),1.12,i*.5,K[i%3])));return L},
+  ()=>{const L=[],K=['#3A1D16','#D8412F','#2F6FB5'];[[-.6,72],[0,60],[.62,70],[-.3,160],[.34,158],[-.56,232],[.06,236],[.64,226]].forEach(([u,o],i)=>L.push(()=>bas('kedi',455+u*185,agz(u,o),1.05,(i%2?.18:-.16),K[i%3])));return L}];
+ let dsn=0;
+ function ilham(){const t=++cizim,L=desen[dsn++%desen.length]();bc.clearRect(0,0,900,900);const hiz=L.length>20?26:95;
+  if(az||document.hidden){L.forEach(f=>f());return}
+  L.forEach((f,i)=>setTimeout(()=>{if(t===cizim)f()},i*hiz))}
+ const imlec=()=>{const s=arac==='firca'||arac==='sil'?`<circle cx='16' cy='16' r='11' fill='${arac==='sil'?'white':renk}' stroke='white' stroke-width='3'/><circle cx='16' cy='16' r='13' fill='none' stroke='#2B1410'/>`:`<circle cx='16' cy='16' r='6' fill='${renk}' stroke='white' stroke-width='2'/>`;
+  $('tfo').style.setProperty('--imlec',`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32'>${s}</svg>`)}") 16 16,crosshair`)};
+ function alet(){
+  const im='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+  return `<div class="boya" role="group" aria-label="Boya takımı">${RENK.map(([a,c])=>`<button class="rk" data-c="${c}" style="--c:${c}" aria-label="${a} boya" aria-pressed="${c===renk}"></button>`).join('')}<i></i><button class="dm" data-a="firca" aria-label="Fırça">${im}<path d="M20 4 10.500 13.500M10 13c-3 0-4 2-4 4s-1.500 3-3 3c5 1.500 10 0 10-4a3 3 0 0 0-3-3z"/></svg></button>${Object.keys(DAMGA).map(a=>`<button class="dm" data-a="${a}" aria-label="${DAD[a]} damgası"><canvas width="78" height="78"></canvas></button>`).join('')}<button class="dm" data-a="sil" aria-label="Silgi">${im}<path d="m4 15 9-10 7 6-8 9H8z M9 10l7 6"/></svg></button></div>
+  <div class="alt3"><span><button class="ac2" id="tilham">Bana ilham ver</button>&ensp;<button class="ac2" id="ttemiz">Temizle</button>&ensp;<button class="ac2" id="tkay">Resmini indir</button></span><button class="btn" data-kay="1">Bu kupayı yapmaya gel</button></div>`}
+ const isaret=()=>{$('tkun').querySelectorAll('[data-c]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===renk));$('tkun').querySelectorAll('[data-a]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.a===arac);const c=b.querySelector('canvas');if(c){const x=c.getContext('2d');x.clearRect(0,0,78,78);x.save();x.translate(39,39);x.scale(.92,.92);DAMGA[b.dataset.a](x,b.dataset.a==='boncuk'?'#2F6FB5':b.dataset.a===arac?'#2B1410':'#fff');x.restore()}});imlec()};
+ function sec(k,hemen){
+  if(k===secili)return;secili=k;const {a,G}=S.find(x=>x.k===k),kp=k===1;
+  document.querySelectorAll('.ar').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.t===k));
+  tez.classList.toggle('kupa',kp);TZ.setAttribute('aria-label',kp?'Boyanabilen beyaz kupa':a.ad+' atölyesinden bir an');
+  $('tip').textContent=kp?'Kupa boş, fırça sende':`${a.dk} dakika, kişi başı ${tl(a.fy)}`;$('tip').classList.remove('git');
+  $('tkun').innerHTML=kp?alet():`<p>${a.ac}</p><div class="alt3"><p>Dahil: ${a.da.map(x=>x.toLocaleLowerCase('tr')).join(', ')}.</p><button class="btn" data-kay="${k}">Yerini ayır</button></div>`;
+  boyaGel(kp?'filtre':a.f,hemen);if(kp)isaret();
+ }
+ $('ats').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;sec(+b.dataset.t);const y=tez.getBoundingClientRect().top;if(y<72&&innerWidth<960)scrollBy({top:y-90,behavior:az?'instant':'smooth'})};
+ $('tkun').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.kay)kayit(+b.dataset.kay);else if(b.dataset.c){renk=b.dataset.c;if(arac==='sil')arac='firca';isaret()}else if(b.dataset.a){arac=b.dataset.a;isaret()}
+  else if(b.id==='tilham')ilham();else if(b.id==='ttemiz'){cizim++;bc.clearRect(0,0,900,900)}else if(b.id==='tkay')indir()};
+ let cizdi=false,on=null;
+ const nokta=e=>{const r=TZ.getBoundingClientRect(),k=900/r.width;return[(e.clientX-r.left)*k,(e.clientY-r.top)*k]};
+ const govde=([x,y])=>x>250&&x<660&&y>330&&y<725;
+ const cek=(a,b)=>{bc.save();if(arac==='sil')bc.globalCompositeOperation='destination-out';bc.strokeStyle=renk;bc.lineCap='round';bc.lineWidth=arac==='sil'?44:26;bc.beginPath();bc.moveTo(...a);bc.lineTo(...b);bc.stroke();if(arac==='firca'){bc.globalAlpha=.16;bc.strokeStyle='#fff';bc.lineWidth=4;bc.beginPath();bc.moveTo(a[0]-6,a[1]-5);bc.lineTo(b[0]-6,b[1]-5);bc.stroke()}bc.restore()};
+ const tfo=$('tfo');
+ tfo.addEventListener('touchstart',e=>{if(secili===1&&govde(nokta(e.touches[0])))e.preventDefault()},{passive:false});
+ tfo.addEventListener('pointerdown',e=>{if(secili!==1)return;const p=nokta(e);if(!govde(p))return;
+  if(ilk){ilk=false;cizim++;bc.clearRect(0,0,900,900)}cizim++;cizdi=true;$('tip').classList.add('git');
+  if(DAMGA[arac])bas(arac,p[0],p[1],1.2,(Math.random()-.5)*.5,renk);else{on=p;cek(p,[p[0]+.1,p[1]]);tfo.setPointerCapture(e.pointerId)}});
+ tfo.addEventListener('pointermove',e=>{if(!on)return;for(const q of e.getCoalescedEvents?.().length?e.getCoalescedEvents():[e]){const p=nokta(q);cek(on,p);on=p}});
+ ['pointerup','pointercancel'].forEach(t=>tfo.addEventListener(t,()=>on=null));
+ async function indir(){const c=document.createElement('canvas');c.width=900;c.height=1000;const x=c.getContext('2d'),[f,m]=await Promise.all([resim('filtre'),resim('maske_kupa')]);
+  x.fillStyle='#2B1410';x.fillRect(0,0,900,1000);x.drawImage(f,0,0,900,900);oc.globalCompositeOperation='copy';oc.drawImage(TB,0,0);oc.globalCompositeOperation='destination-in';oc.drawImage(m,0,0,900,900);x.globalCompositeOperation='multiply';x.drawImage(ok,0,0);x.globalCompositeOperation='source-over';
+  x.fillStyle='#F6B21A';x.font='800 44px Gabarito,sans-serif';x.fillText('Demlik Kahve',40,966);x.fillStyle='#fff';x.font='500 26px "Instrument Sans",sans-serif';x.textAlign='right';x.fillText(EN_MI?'I painted this mug':'Bu kupayı ben boyadım',860,964);
+  try{const a=document.createElement('a');a.download='demlik-kupam.png';a.href=c.toDataURL('image/png');a.click();cizdi=true}catch(e){}}
+ sec(1,true);
+ new IntersectionObserver((L,o)=>{if(L[0].isIntersecting){o.disconnect();if(ilk)setTimeout(ilham,350)}},{threshold:.45}).observe(tez);
  const s=S[0];$('duy').textContent=`Atölye: ${s.a.ad}, ${yazi(s.G[0])}. Yerini ayır`;$('duy').dataset.t=s.k;$('duy').onclick=()=>kayit(s.k);
- $('akart').onclick=e=>{const b=e.target.closest('[data-t]');if(b)kayit(+b.dataset.t)};
  function kayit(k){
   const a=ATOLYE[k],G=gunler(k);let kisi=1;
   ac(`<div class="udet res at2"><div class="g">${a.v&&!az?`<video src="klip/${a.v}.mp4" poster="klip/${a.v}.webp" autoplay muted loop playsinline aria-label="${a.ad} atölyesi"></video>`:`<img src="img/${a.f}.webp" alt="${a.ad} atölyesi">`}</div><div class="y"><h2>${a.ad}</h2><p>${a.ac}</p><ul class="dah" aria-label="Ücrete dahil"><li><b>Dahil:</b></li>${a.da.map(x=>`<li>${x}</li>`).join('')}</ul>
@@ -644,35 +868,37 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&$('nav').classList.contains(
    $('khata').hidden=!yok;$('khata').textContent=yok?'Adını yazar mısın?':'';if(yok){$('kad').focus();return}
    const d=G[+$('af').querySelector('[name=gun]:checked').value];
    $('kson').innerHTML='Mesajın hazır. <a id="klink" target="_blank" rel="noopener">WhatsApp açılmadıysa buraya dokun.</a>';
-   $('klink').href=wa(`Merhaba, ben ${ad}.\nAtölye: ${a.ad}\nGün: ${yazi(d)} ${gun(d)}, ${ATGUN[d.getDay()]}\nKişi: ${kisi}\nToplam: ${tl(a.fy*kisi)}`);$('klink').click();
+   $('klink').href=wa(`Merhaba, ben ${ad}.\nAtölye: ${a.ad}\nGün: ${yaziT(d)} ${gunT(d)}, ${ATGUN[d.getDay()]}\nKişi: ${kisi}\nToplam: ${tl(a.fy*kisi)}`+(k===1&&cizdi?'\nKupamı sitede çizdim, resmini de gönderiyorum.':'')+EK);$('klink').click();
   };
  }
 }
 
 /* sipariş */
 function ekle(a,n){
- $('kats').classList.remove('yeni');
+ $('kats').classList.remove('yeni');const kg=kaynak?.isConnected?{r:kaynak.getBoundingClientRect(),g:kaynak.cloneNode()}:null;kaynak=null;
  sepet[a]=Math.min(20,(sepet[a]||0)+n);if(sepet[a]<=0)delete sepet[a];
  try{localStorage.setItem('demlik',JSON.stringify(sepet))}catch(e){}
- menu();ciz();
+ menu();ciz();if(n>0)firlat(kg);
 }
 const oner=L=>{ // siparişte tatlı yoksa bir tatlı, içecek yoksa bir içecek öner
  const tat=L.some(([a])=>coz(a).u.k.id==='tatli'),ic=L.some(([a])=>coz(a).u.k.id!=='tatli');if(tat&&ic)return'';
  const u=H[ic?(L.some(([a])=>coz(a).u.k.id==='sicak')?'Çikolatalı kurabiye':'San Sebastian'):'Demli çay'];
  return `<div class="one"><img src="img/${u.f}.webp" alt=""><span>Yanına ${u.ad.toLocaleLowerCase('tr').replace('san sebastian','San Sebastian')}?<small>${tl(u.fy)}</small></span><button data-a="${u.ad}" data-n="1">Ekle</button></div>`};
 function ciz(){
- const L=Object.entries(sepet),n=L.reduce((t,x)=>t+x[1],0),top=L.reduce((t,[a,m])=>t+m*coz(a).fy,0),Z=acikmi?['10 dakika sonra','20 dakika sonra','30 dakika sonra','1 saat sonra'].slice(kac('Demlik kahvaltısı')?1:0):[acilis+', açılışta',acilis+' açılışından 30 dakika sonra'];
+ const L=Object.entries(sepet),n=L.reduce((t,x)=>t+x[1],0),top=L.reduce((t,[a,m])=>t+m*coz(a).fy,0),SR=[[10,'10 dakika sonra'],[20,'20 dakika sonra'],[30,'30 dakika sonra'],[60,'1 saat sonra']].filter(x=>x[0]<=kalan-5&&(x[0]>10||!kac('Demlik kahvaltısı'))).map(x=>x[1]),Z=SR.length?SR:[acilis+', açılışta',acilis+' açılışından 30 dakika sonra'];
  if(!Z.includes(al))al=Z[0];
  if(!n)acik=false;
  $('sep').classList.toggle('yok',!n);$('det').hidden=!acik;
  if(!n){$('alt').innerHTML=`<a href="#atolye">Atölyeler</a><a class="ana" href="#menu">Menü</a><a href="#yer">Yol tarifi</a>`;return}
- const msj=()=>'Merhaba, gel-al siparişim:\n'+L.map(([a,m])=>{const c=coz(a);return `${m} x ${c.ad}${c.ek?' ('+c.ek+')':''}`}).join('\n')+`\nToplam: ${tl(top)}\nAlacağım zaman: ${al}`+(nt.trim()?`\nNot: ${nt.trim()}`:'');
+ const msj=()=>(yerde?`Merhaba, masa ${masa} için siparişim:\n`:'Merhaba, gel-al siparişim:\n')+L.map(([a,m])=>{const c=coz(a);return `${m} x ${c.ad}${c.ek?' ('+c.ek+')':''}`}).join('\n')+`\nToplam: ${tl(top)}`+(yerde?'':`\nAlacağım zaman: ${al}`)+(nt.trim()?`\nNot: ${nt.trim()}`:'')+EK;
  $('alt').innerHTML=`<button id="ac" aria-expanded="${acik}">${acik?'Kapat':n+' ürün, '+tl(top)}</button><a class="ana" id="gon" href="${wa(msj())}">WhatsApp'tan gönder</a>`;
- $('ac').onclick=()=>{acik=!acik;ciz();$('ac').focus()};
+ $('ac').style.setProperty('--sv',Math.min(100,18+n*13)+'%');$('ac').onclick=()=>{acik=!acik;ciz();$('ac').focus()};
  if(acik){
-  $('det').innerHTML=`<h3>Siparişin</h3><ul>${L.map(([a,m])=>{const c=coz(a);return `<li><span>${c.ad}${c.ek?`<small>${c.ek}</small>`:''}</span><button data-a="${a}" data-n="-1" aria-label="${c.ad} azalt">−</button><b>${m}</b><button data-a="${a}" data-n="1" aria-label="${c.ad} artır">+</button><span class="fy">${tl(m*c.fy)}</span></li>`}).join('')}</ul>${oner(L)}<label for="zaman">Ne zaman alacaksın?</label><select id="zaman">${Z.map(z=>`<option${z===al?' selected':''}>${z}</option>`).join('')}</select><label for="notu">Sipariş notu</label><input id="notu" maxlength="140" placeholder="Örneğin: az buzlu, alerjim var" autocomplete="off"><p>${acikmi?'':'Şu an kapalıyız, siparişini açılışa hazırlarız. '}Ödeme kasada. Mesaj WhatsApp'ta açılır, göndermeden önce kontrol edebilirsin.</p>`;
+  $('det').innerHTML=`<h3>Siparişin</h3><ul>${L.map(([a,m])=>{const c=coz(a);return `<li><span>${c.ad}${c.ek?`<small>${c.ek}</small>`:''}</span><button data-a="${a}" data-n="-1" aria-label="${c.ad} azalt">−</button><b>${m}</b><button data-a="${a}" data-n="1" aria-label="${c.ad} artır">+</button><span class="fy">${tl(m*c.fy)}</span></li>`}).join('')}</ul>${oner(L)}<div class="nere" role="group" aria-label="Nerede içeceksin?"><button data-y="0" aria-pressed="${!yerde}">Gel-al</button><button data-y="1" aria-pressed="${yerde}">Masadayım</button></div>${yerde?`<label for="masan">Masa numaran</label><select id="masan">${[...Array(MASA)].map((_,i)=>`<option value="${i+1}"${i+1===masa?' selected':''}>Masa ${i+1}</option>`).join('')}</select>`:`<label for="zaman">Ne zaman alacaksın?</label><select id="zaman">${Z.map(z=>`<option value="${z}"${z===al?' selected':''}>${z}</option>`).join('')}</select>`}<label for="notu">Sipariş notu</label><input id="notu" maxlength="140" placeholder="Örneğin: az buzlu, alerjim var" autocomplete="off"><p>${SR.length||yerde?'':acikmi?'Bugün mutfak kapandı, siparişini açılışa hazırlarız. ':'Şu an kapalıyız, siparişini açılışa hazırlarız. '}Ödeme kasada. Mesaj WhatsApp'ta açılır, göndermeden önce kontrol edebilirsin.</p>`;
   $('notu').value=nt;$('notu').oninput=e=>{nt=e.target.value;$('gon').href=wa(msj())};
-  $('zaman').onchange=e=>{al=e.target.value;ciz();$('zaman')?.focus()};
+  if($('zaman'))$('zaman').onchange=e=>{al=e.target.value;ciz();$('zaman')?.focus()};
+  if($('masan'))$('masan').onchange=e=>{masa=+e.target.value;ciz();$('masan')?.focus()};
+  $('det').querySelectorAll('[data-y]').forEach(b=>b.onclick=()=>{yerde=b.dataset.y==='1';masa=masa||1;ciz();$('det').querySelector(`[data-y="${b.dataset.y}"]`).focus()});
  }
 }
 $('det').onclick=e=>{const b=e.target.closest('[data-a]');if(b)ekle(b.dataset.a,+b.dataset.n)};
@@ -711,9 +937,147 @@ menu();ciz();
  addEventListener('resize',zemin);document.fonts?.ready.then(zemin);
  if(!az){
   const g=new IntersectionObserver(L=>L.forEach(e=>{if(e.isIntersecting||e.boundingClientRect.top<0){e.target.classList.add('gl');g.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
-  document.querySelectorAll('.at,.agr>*,.hbas>*,.soz>article,.iki>div,#yer>div>*').forEach(e=>{const k=[...e.parentNode.children].indexOf(e)%6;e.style.setProperty('--g',k*70+'ms');e.classList.add('gir');g.observe(e)});
+  document.querySelectorAll('.atl>*,.tez,.sg>div:first-child>*,#yer .w>*').forEach(e=>{const k=[...e.parentNode.children].indexOf(e)%6;e.style.setProperty('--g',k*70+'ms');e.classList.add('gir');g.observe(e)});
  }
 }
+
+/* ===== imza: demlik döker. Menüden nereye basılırsa üstteki logo o bölümün rengini döker, ekran dolar, bölüm tam sayfa açılır ===== */
+const kok=document.documentElement;
+{
+ const BAD={bas:'Demlik',menu:'Menü',atolye:'Atölyeler',hakkimizda:'Bir günümüz',sss:'Sorular',yer:'Balat'},D=$('dokul'),yol=$('dyol'),su=$('dsu'),hd=document.querySelector('header');
+ const RD={bas:()=>V[vit].k.renk,menu:()=>KAT[kat].renk,atolye:()=>'#F3B7B0',hakkimizda:()=>'#9A5A2C',sss:()=>'#F6B21A',yer:()=>'#BFD9EA'};
+ let suruyor=false;
+ const yeri=id=>id==='bas'?0:Math.round($(id).getBoundingClientRect().top+scrollY-72);
+ window.demlikGit=git;
+ function git(id){
+  if(suruyor)return;const e=$(id),bitir=()=>{scrollTo({top:yeri(id),behavior:'instant'});const h=e.querySelector('h1,h2');if(h){h.tabIndex=-1;h.style.outline='none';h.focus({preventScroll:true})}try{history.replaceState(null,'',location.pathname+location.search+(id==='bas'?'':'#'+id))}catch(_){}};
+  if(az||document.hidden||Math.abs(yeri(id)-scrollY)<60){bitir();return}
+  suruyor=true;const W=innerWidth,H=innerHeight,ink=id==='hakkimizda',r=RD[id](),lg=document.querySelector('header .logo svg').getBoundingClientRect(),sx=lg.right+6,sy=Math.max(0,lg.top+lg.height*.62);
+  $('dsvg').setAttribute('viewBox',`0 0 ${W} ${H}`);[yol,su].forEach(p=>{p.style.fill='';p.setAttribute('fill',r)});$('dad').textContent=T(BAD[id]);$('dad').style.color=ink?'#fff':'var(--ink)';D.classList.add('ac');hd.classList.add('dok1');
+  const dalga=(y,t,g)=>{let s='';for(let x=0;x<=W+20;x+=W/40)s+=`L${x.toFixed(1)} ${(y+Math.sin(x/W*9+t*9)*g+Math.sin(x/W*17-t*13)*g*.45).toFixed(1)}`;return s};
+  const A=130,B=560,C=200,E=620,t0=performance.now();let gitti=false;
+  const kare=n=>{const t=n-t0;
+   if(t<A+B){const p=Math.max(0,(t-A)/B),e=1-(1-p)**2.2,y=H+40-(H+90)*e,ak=Math.min(1,t/A);
+    su.setAttribute('d',`M${sx-3} ${sy}Q${sx+9} ${sy} ${sx+10} ${sy+22}L${sx+13} ${Math.min(y+30,sy+(H-sy)*ak)}L${sx+1} ${Math.min(y+30,sy+(H-sy)*ak)}L${sx-2} ${sy+20}z`);
+    yol.setAttribute('d',p?`M0 ${H+60}`+dalga(y,t/1000,26*(1-p*.6))+`L${W+20} ${H+60}z`:'');
+    if(p>.35){$('dad').style.opacity=Math.min(1,(p-.35)*4);$('dad').style.transform=`translateY(${40*(1-Math.min(1,(p-.35)*2.2))}px)`}
+   }else{
+    if(!gitti){gitti=true;su.setAttribute('d','');hd.classList.remove('dok1');bitir()}
+    const p=Math.min(1,Math.max(0,(t-A-B-C)/E)),e=p<.5?4*p**3:1-(2-2*p)**3/2,y=-50+(H+110)*e;
+    yol.setAttribute('d',p?`M0 ${H+80}`+dalga(y,t/1000,24)+`L${W+20} ${H+80}z`:`M0 0H${W}V${H}H0z`);
+    $('dad').style.transform=`translateY(${p*90}px)`;$('dad').style.opacity=1-Math.min(1,p*2.6);
+    if(p>=1){D.classList.remove('ac');yol.setAttribute('d','');suruyor=false;return}}
+   requestAnimationFrame(kare)};
+  requestAnimationFrame(kare);
+  setTimeout(()=>{if(suruyor&&!gitti){bitir();gitti=true}setTimeout(()=>{D.classList.remove('ac');hd.classList.remove('dok1');suruyor=false},900)},2600); // sekme uyursa takılı kalmasın
+ }
+ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||a.classList.contains('atla')||e.ctrlKey||e.metaKey)return;const id=a.getAttribute('href').slice(1);if(!RD[id])return;e.preventDefault();git(id)});
+ /* logodaki demlik, sayfa okundukça dolar */
+ const dol=()=>kok.style.setProperty('--dol',(.18+.82*Math.min(1,scrollY/Math.max(1,kok.scrollHeight-innerHeight))).toFixed(3));addEventListener('scroll',dol,{passive:true});dol();
+ /* konum + alt bilgi birlikte bir ekran */
+ const fb=()=>{if(innerWidth>=960)kok.style.setProperty('--fb',document.querySelector('footer').offsetHeight+'px');else kok.style.removeProperty('--fb')};new ResizeObserver(fb).observe(document.querySelector('footer'));addEventListener('resize',fb);fb();
+}
+
+/* ürün, eklendiği yerden sipariş çubuğuna uçar */
+function firlat(k){
+ const s=$('sep');s.classList.remove('zip');void s.offsetWidth;s.classList.add('zip');
+ if(az||!k||document.hidden)return;const a=k.r,b=$('ac').getBoundingClientRect();if(a.bottom<0||a.top>innerHeight)return;
+ const g=k.g;g.removeAttribute('width');g.removeAttribute('height');g.className='ucan';g.removeAttribute('loading');g.alt='';const w=Math.min(a.width,260);Object.assign(g.style,{left:a.left+(a.width-w)/2+'px',top:a.top+(a.height-w)/2+'px',width:w+'px',height:w+'px',visibility:'visible'});document.body.append(g);
+ const dx=b.left+b.width/2-a.left-a.width/2,dy=b.top+20-a.top-a.height/2;
+ g.animate([{transform:'none',borderRadius:'22px'},{transform:`translate(${dx*.45}px,${dy*.25-90}px) scale(.62) rotate(-10deg)`,borderRadius:'50%',offset:.45},{transform:`translate(${dx}px,${dy}px) scale(.08) rotate(16deg)`,borderRadius:'50%'}],{duration:760,easing:'cubic-bezier(.4,.1,.5,1)'}).onfinish=()=>{g.remove();s.classList.remove('zip');void s.offsetWidth;s.classList.add('zip')};
+}
+/* menü kartları işaretçiye doğru hafifçe döner */
+if(!az&&matchMedia('(hover:hover)').matches)$('kats').addEventListener('pointermove',e=>{const f=e.target.closest('.f');if(!f)return;const r=f.getBoundingClientRect();f.style.setProperty('--ey',((e.clientX-r.left)/r.width-.5)*14+'deg');f.style.setProperty('--ex',-((e.clientY-r.top)/r.height-.5)*12+'deg');if(!f.dataset.o){f.dataset.o=1;f.addEventListener('pointerleave',()=>{f.style.removeProperty('--ex');f.style.removeProperty('--ey')})}});
+
+/* vitrinde uçuşanlar: sıcakta çekirdek ve buhar, soğukta buz, tatlıda kırıntı */
+if(!az){
+ const c=$('uc'),x=c.getContext('2d'),vi=$('vit'),AD={sicak:['p_cekirdek0','p_cekirdek1','p_cekirdek2','p_cekirdek3','p_cekirdek4','p_cekirdek5'],tatli:['p_kirinti0','p_kirinti2','p_kirinti3','p_kirinti5','p_kirinti6']},IM={};
+ Object.values(AD).flat().forEach(n=>{const i=new Image();i.src=`img/${n}.webp`;IM[n]=i});
+ let W=0,H=0,P=[],B=[],tip='',gor=true,cal=false,fx=-999,fy=-999,on=0,sm={x:0,y:0,r:200};
+ const olc=()=>{const r=c.getBoundingClientRect(),s=$('sahne').getBoundingClientRect(),d=Math.min(2,devicePixelRatio);W=r.width;H=r.height;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);sm={x:s.left-r.left+s.width/2,y:s.top-r.top+s.height/2,r:s.width/2}};
+ ucus=t=>{if(!W)olc();tip=t;P.forEach(p=>{p.git=1;p.vy=-120-Math.random()*200;p.vx=(p.x-sm.x)*.9});
+  const n=innerWidth<720?8:14;for(let i=0;i<n;i++){const a=innerWidth<720?2.9+i/(n-1)*3.64:i/n*6.283+.35+Math.random()*.3,R=sm.r*(.86+Math.random()*.3),der=.55+Math.random()*.6;
+   P.push({t,n:AD[t]&&AD[t][i%AD[t].length],hx:sm.x+Math.cos(a)*R,hy:Math.max(26,Math.min(H-46,sm.y+Math.sin(a)*R*(innerWidth<720?.62:.86))),x:sm.x,y:sm.y,vx:Math.cos(a)*700,vy:Math.sin(a)*600-200,d:der,b:(t==='soguk'?30:t==='tatli'?30:34)*der*(sm.r<160?.75:1.15),a:Math.random()*6,w:(Math.random()-.5)*7,f:Math.random()*6})}
+  bas()};
+ const buz=p=>{const b=p.b*1.25;x.beginPath();x.roundRect(-b/2,-b/2,b,b,b*.24);const g=x.createLinearGradient(-b/2,-b/2,b/2,b/2);g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(.45,'rgba(255,255,255,.28)');g.addColorStop(1,'rgba(120,170,205,.55)');x.fillStyle=g;x.fill();x.lineWidth=1.6;x.strokeStyle='rgba(255,255,255,.95)';x.stroke();x.beginPath();x.moveTo(-b*.28,-b*.1);x.quadraticCurveTo(-b*.26,-b*.3,-b*.04,-b*.3);x.lineWidth=b*.08;x.lineCap='round';x.stroke()};
+ function kare(t){
+  if(!gor||document.hidden){cal=false;return}const dt=Math.min(.033,(t-on)/1000||.016);on=t;x.clearRect(0,0,W,H);
+  if(tip==='sicak'){if(B.length<16&&Math.random()<dt*7)B.push({x:sm.x+(Math.random()-.5)*sm.r*.5,y:sm.y-sm.r*.2,o:0,f:Math.random()*6})}
+  B=B.filter(b=>{b.o+=dt/2.8;const s=sm.r*(.12+b.o*.3),y=b.y-b.o*sm.r*1.05,X=b.x+Math.sin(b.f+b.o*5)*sm.r*.1,g=x.createRadialGradient(X,y,0,X,y,s),al=.3*Math.sin(Math.min(1,b.o)*Math.PI)*(tip==='sicak'?1:.3);g.addColorStop(0,`rgba(255,255,255,${al})`);g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(X-s,y-s,s*2,s*2);return b.o<1});
+  P=P.filter(p=>{
+   if(p.git)p.vy+=1900*dt;else{p.f+=dt;const hx=p.hx+Math.sin(p.f*.8)*9*p.d,hy=p.hy+Math.cos(p.f*1.1)*13*p.d-scrollY*.22*(p.d-.4);p.vx+=(hx-p.x)*26*dt;p.vy+=(hy-p.y)*26*dt;const dx=p.x-fx,dy=p.y-fy,q=Math.hypot(dx,dy);if(q<130&&q>1){const g=(130-q)*26*dt;p.vx+=dx/q*g;p.vy+=dy/q*g;p.w+=dx*.002}const s=Math.exp(-dt*4.200);p.vx*=s;p.vy*=s;p.w+=((p.d-.8)*.9-p.w)*dt*1.5}
+   p.x+=p.vx*dt;p.y+=p.vy*dt;p.a+=p.w*dt;x.save();x.translate(p.x,p.y);x.rotate(p.a);
+   if(p.t==='soguk')buz(p);else{const i=IM[p.n];if(i.complete&&i.naturalWidth){const h=p.b*i.naturalHeight/i.naturalWidth;x.shadowColor='rgba(43,20,16,.28)';x.shadowBlur=9;x.shadowOffsetX=p.b*.18;x.shadowOffsetY=p.b*.3;x.drawImage(i,-p.b/2,-h/2,p.b,h)}}
+   x.restore();return p.y<H+80});
+  requestAnimationFrame(kare)}
+ function bas(){if(!cal&&gor){cal=true;requestAnimationFrame(kare)}}
+ vi.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();fx=e.clientX-r.left;fy=e.clientY-r.top});vi.addEventListener('pointerleave',()=>fx=-999);
+ new IntersectionObserver(L=>{gor=L[0].isIntersecting;bas()}).observe(vi);document.addEventListener('visibilitychange',bas);
+ let zb;addEventListener('resize',()=>{clearTimeout(zb);zb=setTimeout(()=>{olc();P=[];ucus(tip)},200)});
+}
+goster(0);
+
+/* Balat'ta şu anki hava: vitrinde öneri, konum fotoğrafında gece ve yağmur */
+{
+ const uy=h=>{
+  const t=Math.round(h.temperature_2m),k=h.weather_code,kar=(k>=71&&k<=77)||k===85||k===86,yag=!kar&&k>=51,ne=kar?'karlı':yag?'yağmurlu':k>=45?'sisli':k>=2?'bulutlu':h.is_day?'güneşli':'açık';
+  const [ad,ya]=t<=5||kar?['Salep','Salep havası']:t<=13?(yag?['Sıcak çikolata','Sıcak çikolata havası']:['Salep','Salep havası']):t<=20?['Latte','Latte havası']:t<=26?['Buzlu latte','Buzlu latte havası']:['Ev limonatası','Limonata havası'];
+  const e=$('hava');e.innerHTML=`<span>Balat şu an ${t} derece, ${ne}</span><b>${ya}</b>`;e.hidden=false;e.onclick=()=>{kaynak=null;detay(ad)};
+  $('yhava').textContent=`Balat şu an ${t} derece, ${ne}`;$('yhava').hidden=false;$('y3').classList.toggle('gc',!h.is_day);
+  if((yag||kar)&&!az){const c=$('yag'),x=c.getContext('2d');let W,H,D=[],g=false,s=0;const olc=()=>{W=c.width=c.offsetWidth;H=c.height=c.offsetHeight;D=[...Array(kar?70:90)].map(()=>[Math.random()*W,Math.random()*H,.5+Math.random()*.8])};
+   const kare=t=>{if(!g)return;const dt=Math.min(.04,(t-s)/1000||0);s=t;x.clearRect(0,0,W,H);x.strokeStyle=x.fillStyle=kar?'#fff':'rgba(255,255,255,.55)';x.lineWidth=1.3;D.forEach(d=>{d[1]+=d[2]*(kar?55:620)*dt;d[0]+=(kar?Math.sin(d[1]*.03)*20:-70)*dt;if(d[1]>H){d[1]=-20;d[0]=Math.random()*(W+60)}x.beginPath();if(kar){x.arc(d[0],d[1],1.6*d[2]+.6,0,7);x.fill()}else{x.moveTo(d[0],d[1]);x.lineTo(d[0]+2.4*d[2],d[1]-19*d[2]);x.stroke()}});requestAnimationFrame(kare)};
+   new IntersectionObserver(L=>{const v=L[0].isIntersecting;if(v&&!g){olc();g=true;requestAnimationFrame(kare)}else if(!v)g=false}).observe(c)}
+ };
+ let o=null;try{o=JSON.parse(sessionStorage.getItem('demlik-hava'))}catch(e){}
+ if(o&&Date.now()-o.z<9e5)uy(o.h);else fetch('https://api.open-meteo.com/v1/forecast?latitude=41.03&longitude=28.95&current=temperature_2m,weather_code,is_day&timezone=Europe%2FIstanbul').then(r=>r.json()).then(r=>{uy(r.current);try{sessionStorage.setItem('demlik-hava',JSON.stringify({z:Date.now(),h:r.current}))}catch(e){}}).catch(()=>{});
+}
+
+/* sorular: haplar yukarıdan düşer, üst üste yığılır, tutulup atılır; dokununca demlik cevabı döker */
+if(!az){
+ const SR=[...document.querySelectorAll('#sss details')].map(d=>[d.querySelector('summary').textContent,d.querySelector('p').textContent]),HV=$('havuz'),CV=$('cev'),R=['#fff','#F3B7B0','#BFD9EA','#2B1410','#FFF0C9','#D8412F','#CFE3C4'],Y={'#2B1410':'#fff','#D8412F':'#fff'};
+ document.querySelector('.sss').classList.add('can');HV.hidden=CV.hidden=false;HV.style.setProperty('--hn',SR.length);
+ HV.innerHTML=SR.map(([s],i)=>`<button class="hap2" data-i="${i}" aria-pressed="false" style="--b:${R[i%7]};--y:${Y[R[i%7]]||'var(--ink)'};visibility:hidden">${s}</button>`).join('');
+ const E=[...HV.children];let W=0,H=0,K=[],cal=false,tut=null,dur=0,basladi=false;
+ const cevap=i=>{const [s,c]=SR[i],r=R[i%7];E.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));CV.style.setProperty('--ck',r);CV.style.setProperty('--cy',Y[r]||'var(--ink)');CV.classList.remove('dok2');void CV.offsetWidth;CV.classList.add('dok2');$('ckut').innerHTML=`<h3>${s}</h3><p>${c}</p>`};
+ function kur(){W=HV.clientWidth;H=HV.clientHeight;K=E.map((b,i)=>{const w=b.offsetWidth,h=b.offsetHeight,r=h/2,L=Math.max(2,w-h),x=r+Math.random()*Math.max(1,W-w),y=-60-i*(W<700?52:34),e=(Math.random()-.5)*30;b.style.visibility='';return{r,L,w,h,A:[x,y-e/2,x,y-e/2],B:[x+L,y+e/2,x+L,y+e/2]}})}
+ const it=(p,dx,dy)=>{p[0]+=dx;p[1]+=dy};
+ function yakin(a,b){ // iki kapsülün birbirine en yakın noktaları
+  const ux=a.B[0]-a.A[0],uy=a.B[1]-a.A[1],vx=b.B[0]-b.A[0],vy=b.B[1]-b.A[1],wx=a.A[0]-b.A[0],wy=a.A[1]-b.A[1],A=ux*ux+uy*uy,B=ux*vx+uy*vy,C=vx*vx+vy*vy,D=ux*wx+uy*wy,F=vx*wx+vy*wy,q=A*C-B*B,k=n=>n<0?0:n>1?1:n;
+  let s=q>1e-3*A*C?k((B*F-C*D)/q):.5,t=k((B*s+F)/C);s=k((B*t-D)/A);
+  if(q<=.02*A*C){const e=[[k(-D/A),0],[k((B-D)/A),1]].concat([[0,k(F/C)],[1,k((B+F)/C)]]),g=e.map(([m,n])=>{const x=wx+ux*m-vx*n,y=wy+uy*m-vy*n;return x*x+y*y}),mn=Math.min(...g),l=e.filter((_,i)=>g[i]<mn+9);s=l.reduce((a,b)=>a+b[0],0)/l.length;t=l.reduce((a,b)=>a+b[1],0)/l.length}
+  return[s,t]}
+ function adim(dt){
+  let hiz=0;const g=2100*dt*dt;
+  K.forEach(k=>[k.A,k.B].forEach(p=>{const vx=(p[0]-p[2])*.992,vy=(p[1]-p[3])*.992;hiz=Math.max(hiz,Math.abs(vx),Math.abs(vy));p[2]=p[0];p[3]=p[1];it(p,Math.max(-40,Math.min(40,vx)),Math.max(-40,Math.min(40,vy))+g)}));
+  for(let n=0;n<10;n++){
+   if(tut){const k=K[tut.i],x=k.A[0]+(k.B[0]-k.A[0])*tut.o,y=k.A[1]+(k.B[1]-k.A[1])*tut.o,dx=(tut.x-x)*.5,dy=(tut.y-y)*.5;it(k.A,dx*(1.5-tut.o),dy*(1.5-tut.o));it(k.B,dx*(.5+tut.o),dy*(.5+tut.o))}
+   for(let i=0;i<K.length;i++)for(let j=i+1;j<K.length;j++){const a=K[i],b=K[j],m=a.r+b.r;if(Math.min(a.A[1],a.B[1])-m>Math.max(b.A[1],b.B[1])||Math.min(b.A[1],b.B[1])-m>Math.max(a.A[1],a.B[1])||Math.min(a.A[0],a.B[0])-m>Math.max(b.A[0],b.B[0])||Math.min(b.A[0],b.B[0])-m>Math.max(a.A[0],a.B[0]))continue;
+    const [s,t]=yakin(a,b);let dx=a.A[0]+(a.B[0]-a.A[0])*s-b.A[0]-(b.B[0]-b.A[0])*t,dy=a.A[1]+(a.B[1]-a.A[1])*s-b.A[1]-(b.B[1]-b.A[1])*t,q=Math.hypot(dx,dy);if(q>=m)continue;if(q<.01){dx=0;dy=-1;q=1}const e=(m-q)*.42/q;dx*=e;dy*=e;
+    it(a.A,dx*2*(1-s),dy*2*(1-s));it(a.B,dx*2*s,dy*2*s);it(b.A,-dx*2*(1-t),-dy*2*(1-t));it(b.B,-dx*2*t,-dy*2*t)}
+   K.forEach(k=>{let dx=k.B[0]-k.A[0],dy=k.B[1]-k.A[1];const m=Math.min(.42,(H*.5)/k.L)*k.L;if(Math.abs(dy)>m||dx<0){const h=Math.max(-m,Math.min(m,dy)),f=(dy-h)/2;k.A[1]+=f;k.B[1]-=f;if(dx<k.L*.6){const q=(k.L*.6-dx)/2;k.A[0]-=q;k.B[0]+=q}dx=k.B[0]-k.A[0];dy=k.B[1]-k.A[1]}
+    const q=Math.hypot(dx,dy)||1,e=(q-k.L)/2/q;it(k.A,dx*e,dy*e);it(k.B,-dx*e,-dy*e);
+    [k.A,k.B].forEach(p=>{if(p[0]<k.r+4)p[0]=k.r+4;if(p[0]>W-k.r-4)p[0]=W-k.r-4;if(p[1]>H-k.r-3){p[1]=H-k.r-3;p[2]+=(p[0]-p[2])*.09}})})}
+  return hiz}
+ const ciz2=()=>K.forEach((k,i)=>{const x=(k.A[0]+k.B[0])/2,y=(k.A[1]+k.B[1])/2,a=Math.atan2(k.B[1]-k.A[1],k.B[0]-k.A[0]);E[i].style.transform=`translate(${(x-k.w/2).toFixed(1)}px,${(y-k.h/2).toFixed(1)}px) rotate(${a.toFixed(4)}rad)`});
+ let sz=0;const kare=z=>{const n=Math.max(1,Math.min(6,Math.round((z-sz)/8.34)));sz=z;let h=0;for(let q=0;q<n;q++)h=Math.max(h,adim(1/120));ciz2();dur=h<.09&&!tut?dur+1:0;if(dur>50||document.hidden){cal=false;return}requestAnimationFrame(kare)},uyan=()=>{dur=0;if(!cal&&basladi){cal=true;sz=performance.now();requestAnimationFrame(kare)}};
+ const zipla=(i,g)=>{const k=K[i],mx=(k.A[0]+k.B[0])/2;K.forEach((q,j)=>{const d=Math.abs((q.A[0]+q.B[0])/2-mx),f=j===i?1:Math.max(0,1-d/420)*.55;[q.A,q.B].forEach((p,n)=>{p[3]+=g*f*(.8+Math.random()*.5);p[2]+=(Math.random()-.5)*4*f})});uyan()};
+ let bx=0,by=0,kay=false;
+ HV.addEventListener('pointerdown',e=>{const b=e.target.closest('.hap2');if(!b)return;bx=e.clientX;by=e.clientY;kay=false;if(e.pointerType==='touch')return;const r=HV.getBoundingClientRect(),k=K[+b.dataset.i],x=e.clientX-r.left;tut={i:+b.dataset.i,o:Math.max(0,Math.min(1,(x-k.A[0])/(k.B[0]-k.A[0]||1))),x,y:e.clientY-r.top};uyan()});
+ addEventListener('pointermove',e=>{if(!tut)return;const r=HV.getBoundingClientRect();tut.x=e.clientX-r.left;tut.y=Math.max(-160,e.clientY-r.top);if(Math.hypot(e.clientX-bx,e.clientY-by)>7)kay=true;uyan()});
+ ['pointerup','pointercancel'].forEach(t=>addEventListener(t,()=>{if(tut){tut=null;uyan()}}));
+ HV.addEventListener('click',e=>{const b=e.target.closest('.hap2');if(!b||kay)return;cevap(+b.dataset.i);zipla(+b.dataset.i,7);if(innerWidth<960){const y=CV.getBoundingClientRect().top;if(y<80)scrollBy({top:y-90,behavior:'smooth'})}});
+ new IntersectionObserver((L,o)=>{if(!L[0].isIntersecting)return;o.disconnect();document.fonts.ready.then(()=>{kur();basladi=true;uyan();setTimeout(()=>{if(!$('ckut').innerHTML)cevap(0)},document.hidden?0:900)})},{threshold:.15}).observe(HV);
+ let zb,ew=innerWidth;addEventListener('resize',()=>{if(innerWidth===ew||!basladi)return;ew=innerWidth;clearTimeout(zb);zb=setTimeout(()=>{kur();uyan()},200)});
+}
+
+/* masadan gelen müşteri */
+if(yerde)document.querySelector('.ne').textContent=`Masa ${masa}, hoş geldin. Menüden seç, WhatsApp'tan gönder, masana getirelim.`;
+if(EN_MI){
+ kok.lang='en';document.title="Demlik Coffee | Coffee, sweets and breakfast in Balat";$('dil').textContent='TR';$('dil').setAttribute('aria-label',"Türkçeye geç");
+ const OZ=['aria-label','alt','placeholder'],cev=n=>{if(n.nodeType===3){if(/^(SCRIPT|STYLE)$/.test(n.parentNode?.nodeName))return;const y=T(n.data);if(y!==n.data)n.data=y}else if(n.nodeType===1&&n!==$('dil')){OZ.forEach(o=>{const v=n.getAttribute(o);if(v){const y=T(v);if(y!==v)n.setAttribute(o,y)}});n.childNodes.forEach(cev)}};
+ cev(document.body);new MutationObserver(L=>L.forEach(m=>m.type==='childList'?m.addedNodes.forEach(cev):cev(m.target))).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:OZ});
+}
+$('dil').onclick=()=>{const d=EN_MI?'tr':'en';try{localStorage.setItem('demlik-dil',d)}catch(e){}const u=new URL(location.href);u.searchParams.set('dil',d);location.href=u.href};
 }
 </script>
 </body>
