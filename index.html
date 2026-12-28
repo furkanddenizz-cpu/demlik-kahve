@@ -28,7 +28,7 @@
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg,#fff);transition:background-color .7s;color:var(--ink);font:17px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
 img{display:block;max-width:100%}
-h1,h2,h3{font-family:Gabarito,"Arial Rounded MT Bold",sans-serif;line-height:1.02;margin:0;letter-spacing:-.015em;text-wrap:balance}
+h1,h2,h3{font-family:Gabarito,GabYedek,"Arial Rounded MT Bold",sans-serif;line-height:1.02;margin:0;letter-spacing:-.015em;text-wrap:balance}
 h1{font-size:clamp(46px,7.4vw,104px);font-weight:800}
 h2{font-size:clamp(34px,4.6vw,60px);font-weight:800}
 h3{font-size:21px;font-weight:700;line-height:1.15;letter-spacing:0}
@@ -46,7 +46,7 @@ a{color:inherit}
 /* ust */
 header{position:sticky;top:0;z-index:20;background:var(--ust,var(--saf));transition:background-color .7s}
 header .w{display:flex;align-items:center;gap:32px;height:72px}
-.logo{display:inline-flex;align-items:flex-end;font:800 34px/1 Gabarito,sans-serif;text-decoration:none;letter-spacing:-.03em}
+.logo{display:inline-flex;align-items:flex-end;font:800 34px/1 Gabarito,GabYedek,sans-serif;text-decoration:none;letter-spacing:-.03em}
 .logo svg{height:1.06em;width:auto;flex:none;margin:0 -.1em .155em 0;overflow:visible;transform-origin:30% 85%;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
 .logo:hover svg{transform:rotate(14deg)}
 .logo.b{color:#fff;font-size:44px}
@@ -73,7 +73,7 @@ header .btn{display:none;min-height:44px;padding:0 20px}
 .vit .w{display:grid;grid-template-columns:minmax(0,1fr);padding-top:32px;padding-bottom:36px}
 .ne{font-size:clamp(17px,1.5vw,20px);font-weight:500;max-width:25em;margin-top:18px}
 .sec{display:flex;gap:6px;margin-top:22px;padding:6px;border-radius:99px;background:rgba(255,255,255,.5);width:fit-content;max-width:100%}
-.sec button{border:0;background:none;border-radius:99px;min-height:48px;padding:0 clamp(18px,2.4vw,30px);font:700 19px/1 Gabarito,sans-serif}
+.sec button{border:0;background:none;border-radius:99px;min-height:48px;padding:0 clamp(18px,2.4vw,30px);font:700 19px/1 Gabarito,GabYedek,sans-serif}
 .sec button:hover{background:rgba(255,255,255,.6)}
 .sec button[aria-checked=true]{background:var(--ink);color:#fff}
 .sahne{position:relative;aspect-ratio:1;width:min(100%,430px);margin:0 auto}
@@ -82,13 +82,13 @@ header .btn{display:none;min-height:44px;padding:0 20px}
 .sahne img{-webkit-mask:linear-gradient(90deg,transparent,#000 9% 88%,transparent),linear-gradient(transparent,#000 9% 88%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 9% 88%,transparent),linear-gradient(transparent,#000 9% 88%,transparent);mask-composite:intersect}
 .bas,.alt2{position:relative;z-index:1}
 .bil{min-height:88px}
-.bil b{font:700 26px/1.15 Gabarito,sans-serif;display:block}
+.bil b{font:700 26px/1.15 Gabarito,GabYedek,sans-serif;display:block}
 .bil p{max-width:30em;margin-top:6px}
 .sat{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 /* siparis adimlari */
 .adm{background:var(--ink);color:#fff}
 .adm ol{list-style:none;margin:0 auto;padding-top:30px;padding-bottom:30px;display:grid;gap:18px 40px;grid-template-columns:minmax(0,1fr)}
-.adm b{display:block;font:700 22px/1.2 Gabarito,sans-serif;color:var(--saf)}
+.adm b{display:block;font:700 22px/1.2 Gabarito,GabYedek,sans-serif;color:var(--saf)}
 .adm span{color:#eadfdb}
 /* her bölüm üst barın altındaki ekranı doldurur, içeriği ortalanır */
 #menu,.bol{padding:clamp(40px,6.5vh,84px) 0}
@@ -108,7 +108,7 @@ header .btn{display:none;min-height:44px;padding:0 20px}
 .u p{margin-top:4px}
 .fy{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .u .fy{display:block;margin-top:8px;white-space:normal}
-.ek{width:46px;height:46px;border-radius:50%;border:0;background:var(--ink);color:#fff;font:700 18px/1 Gabarito,sans-serif;display:grid;place-items:center;flex:none;transition:transform .15s}
+.ek{width:46px;height:46px;border-radius:50%;border:0;background:var(--ink);color:#fff;font:700 18px/1 Gabarito,GabYedek,sans-serif;display:grid;place-items:center;flex:none;transition:transform .15s}
 .ek:hover{transform:scale(1.08)}
 .ek svg{width:20px;height:20px}
 .u .ek{position:absolute;right:10px;top:10px}
@@ -136,7 +136,7 @@ footer :focus-visible{outline-color:#fff}
 .gvid video.on{opacity:1;transform:none}
 .gvid::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(43,20,16,.5),rgba(43,20,16,0) 32%,rgba(43,20,16,0) 62%,#2B1410 99%)}
 .gyaz{position:absolute;inset:0;color:#fff;pointer-events:none}
-.gsa{position:absolute;left:20px;top:16px;font:800 clamp(88px,27vw,150px)/.9 Gabarito,sans-serif;letter-spacing:-.045em;font-variant-numeric:tabular-nums;display:block}
+.gsa{position:absolute;left:20px;top:16px;font:800 clamp(88px,27vw,150px)/.9 Gabarito,GabYedek,sans-serif;letter-spacing:-.045em;font-variant-numeric:tabular-nums;display:block}
 .gmet{position:absolute;left:20px;right:20px;bottom:178px}
 .gmet>div{position:absolute;left:0;right:0;bottom:0;opacity:0;transform:translateY(22px);visibility:hidden;transition:opacity .35s,transform .6s cubic-bezier(.2,.8,.2,1),visibility 0s .35s}
 .gmet>div.on{opacity:1;transform:none;visibility:visible;pointer-events:auto;transition-delay:.12s,.12s,0s}
@@ -155,14 +155,14 @@ footer :focus-visible{outline-color:#fff}
 /* kahve testi */
 .tkart{border-radius:22px;background:var(--ink);color:#fff;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:18px;padding:clamp(16px,2vw,28px);border:0;text-align:left;aspect-ratio:1;width:100%;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 .tkart:hover{transform:translateY(-4px)}
-.tkart b{font:800 clamp(22px,2.3vw,32px)/1.05 Gabarito,sans-serif}
+.tkart b{font:800 clamp(22px,2.3vw,32px)/1.05 Gabarito,GabYedek,sans-serif}
 .tkart span{background:var(--saf);color:var(--ink);border-radius:99px;padding:9px 17px;font-weight:600;font-size:15px}
 .test{padding:clamp(28px,5vw,56px) clamp(20px,5vw,56px) clamp(26px,4vw,48px);background:var(--r,#FFF5DB);min-height:min(74vh,520px);display:flex;flex-direction:column;transition:background-color .5s}
 .test h2{font-size:clamp(34px,5vw,58px);padding-right:44px;margin-top:10px}
 .test h2:focus{outline:none}
 .test .say{font-weight:600}
 .tsec{display:grid;gap:10px;margin-top:auto;padding-top:28px}
-.tsec button{border:0;border-radius:22px;background:rgba(255,255,255,.62);min-height:74px;padding:14px 22px;text-align:left;font:700 clamp(20px,2.2vw,25px)/1.15 Gabarito,sans-serif;transition:background .2s,transform .2s}
+.tsec button{border:0;border-radius:22px;background:rgba(255,255,255,.62);min-height:74px;padding:14px 22px;text-align:left;font:700 clamp(20px,2.2vw,25px)/1.15 Gabarito,GabYedek,sans-serif;transition:background .2s,transform .2s}
 .tsec button small{display:block;font:400 15px/1.35 "Instrument Sans",sans-serif;margin-top:3px}
 .tsec button:hover{background:#fff;transform:translateY(-2px)}
 .tson{display:grid;gap:8px 28px;align-items:center;grid-template-columns:minmax(0,1fr);flex:1}
@@ -193,7 +193,7 @@ fieldset{border:0;padding:0;margin:0}
 .sss p{max-width:42em}
 details{border-top:1px solid var(--cizgi)}
 .iki>:last-child details:last-child{border-bottom:1px solid var(--cizgi)}
-summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:62px;padding:10px 0;font:700 20px/1.25 Gabarito,sans-serif}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:62px;padding:10px 0;font:700 20px/1.25 Gabarito,GabYedek,sans-serif}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"+";font-size:30px;font-weight:500;line-height:1;flex:none;transition:transform .2s}
 details[open] summary::after{transform:rotate(45deg)}
@@ -231,7 +231,7 @@ dialog::backdrop{background:rgba(43,20,16,.6)}
 .atla:focus{left:0}
 .hmb{width:46px;height:46px;border:0;background:none;padding:11px;margin-right:-11px}
 nav.u1.gor{display:flex;flex-direction:column;gap:0;position:absolute;left:0;right:0;top:72px;background:var(--ust,#fff);padding:6px max(20px,3vw) 22px;box-shadow:0 24px 40px rgba(43,20,16,.18)}
-nav.u1.gor a{border-radius:0;font:700 24px/1 Gabarito,sans-serif;padding:17px 0;border-bottom:1px solid var(--cizgi)}
+nav.u1.gor a{border-radius:0;font:700 24px/1 Gabarito,GabYedek,sans-serif;padding:17px 0;border-bottom:1px solid var(--cizgi)}
 /* sepet */
 .sep{position:fixed;z-index:30;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));max-width:520px;margin:0 auto;background:var(--ink);color:#fff;border-radius:26px;box-shadow:0 14px 40px rgba(43,20,16,.35);overflow:hidden}
 .sep :focus-visible{outline-color:#fff;outline-offset:-4px}
@@ -286,13 +286,13 @@ nav.u1.gor a{border-radius:0;font:700 24px/1 Gabarito,sans-serif;padding:17px 0;
 .dokul{position:fixed;inset:0;z-index:19;pointer-events:none;visibility:hidden;display:grid;place-items:center}
 .dokul.ac{visibility:visible;pointer-events:auto}
 .dokul svg{position:absolute;inset:0;width:100%;height:100%}
-.dokul b{position:relative;font:800 clamp(54px,11vw,170px)/1 Gabarito,sans-serif;letter-spacing:-.03em;opacity:0;transform:translateY(40px)}
+.dokul b{position:relative;font:800 clamp(54px,11vw,170px)/1 Gabarito,GabYedek,sans-serif;letter-spacing:-.03em;opacity:0;transform:translateY(40px)}
 header.dok1 .logo svg{transform:rotate(24deg)}
 /* vitrin */
 .uc{position:absolute;top:0;left:calc(50% - 50vw);width:100vw;height:100%;pointer-events:none;z-index:0}
 .hava{position:relative;z-index:1;justify-self:start;border:0;background:rgba(255,255,255,.88);border-radius:18px;padding:10px 16px;margin-top:16px;text-align:left;line-height:1.3;font-size:15px;transition:background .2s,transform .3s cubic-bezier(.2,1.6,.4,1)}
 .hava:hover{background:#fff;transform:translateY(-3px)}
-.hava b{font:700 18px/1.2 Gabarito,sans-serif;display:block}
+.hava b{font:700 18px/1.2 Gabarito,GabYedek,sans-serif;display:block}
 /* menü tek ekran */
 .cub{position:sticky;top:72px;z-index:10;background:var(--bg,#fff);transition:background-color .7s}
 .cub>.w{display:flex;align-items:center;gap:10px 30px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
@@ -332,7 +332,7 @@ header.dok1 .logo svg{transform:rotate(24deg)}
 .ar{position:relative;display:grid;width:100%;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;align-items:center;border:0;border-bottom:1px solid rgba(43,20,16,.2);background:none;text-align:left;padding:9px 0;min-height:58px;isolation:isolate;transition:padding .35s cubic-bezier(.2,.8,.2,1)}
 .ar::before{content:"";position:absolute;z-index:-1;inset:5px 0;border-radius:18px;background:var(--b);transform:scaleX(0);transform-origin:0 50%;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 .ar[aria-pressed=true]{padding-left:18px;padding-right:18px}.ar[aria-pressed=true]::before{transform:none}
-.ar b{font:700 clamp(21px,2vw,27px)/1.1 Gabarito,sans-serif}
+.ar b{font:700 clamp(21px,2vw,27px)/1.1 Gabarito,GabYedek,sans-serif}
 .ar time{font-size:14.500px;font-weight:600;text-align:right;line-height:1.3}
 .ar small{display:block;font-size:14px;font-weight:400}
 .tez{border-radius:32px;overflow:hidden;background:var(--ink);color:#fff;display:flex;flex-direction:column}
@@ -378,7 +378,7 @@ header.dok1 .logo svg{transform:rotate(24deg)}
 @keyframes dolus{from{clip-path:circle(0 at 82px 0)}to{clip-path:circle(150% at 82px 0)}}
 .ckut h3{font-size:clamp(21px,2vw,27px);font-weight:800}.ckut p{margin-top:8px;max-width:38em}
 .havuz{position:relative;width:100%;height:clamp(230px,42vh,420px);touch-action:pan-y}
-.hap2{position:absolute;left:0;top:0;border:0;border-radius:99px;min-height:52px;padding:0 24px;background:var(--b);color:var(--y,var(--ink));font:700 17px/1 Gabarito,sans-serif;white-space:nowrap;will-change:transform;cursor:grab;user-select:none;-webkit-user-select:none;transition:box-shadow .2s}
+.hap2{position:absolute;left:0;top:0;border:0;border-radius:99px;min-height:52px;padding:0 24px;background:var(--b);color:var(--y,var(--ink));font:700 17px/1 Gabarito,GabYedek,sans-serif;white-space:nowrap;will-change:transform;cursor:grab;user-select:none;-webkit-user-select:none;transition:box-shadow .2s}
 .hap2:active{cursor:grabbing}.hap2:hover{box-shadow:0 0 0 3px var(--ink)}
 .hap2[aria-pressed=true]{box-shadow:0 0 0 4px var(--ink)}
 /* konum + alt bilgi tek ekran */
@@ -425,6 +425,8 @@ footer{padding-top:34px}footer .w{gap:22px 48px}footer li a,footer li button,foo
  .not{padding-top:14px}.not .ac2{padding:4px 0}
 }
 
+/* yazı tipi gelene kadar aynı genişlikte yedek: düğmeler yerinden oynamaz */
+@font-face{font-family:GabYedek;src:local('Arial Bold'),local('Arial'),local('Roboto Bold'),local('Roboto');size-adjust:88%}
 /* ===== telefon düzeni (719 pikselden dar) ===== */
 .tab,.bild{display:none}
 @media(max-width:719px){
@@ -457,6 +459,7 @@ footer{padding-top:34px}footer .w{gap:22px 48px}footer li a,footer li button,foo
  /* giriş tek ekrana sığar */
  .duy{display:none}
  h1{font-size:min(9.7vw,48px)}h2{font-size:33px}
+ h1{white-space:nowrap}html[lang=en] h1{font-size:min(8.6vw,42px)}
  .vit .w{padding-top:12px;padding-bottom:calc(var(--tb) + 6px)}
  .ne{margin-top:10px;line-height:1.4}.sec{margin-top:14px;width:100%}.sec button{flex:1}
  .sahne{width:min(66%,31svh);margin:-4px auto -8px}
