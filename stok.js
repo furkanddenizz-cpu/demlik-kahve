@@ -1,4 +1,7 @@
 /* Demlik: menü maliyeti, örnek satışlar ve stok hesabı. index.html (müşteri) ve isletme.html (işletme) birlikte okur. */
+/* ajans sitesindeki canlı örnek (?ornek=1, çerçeve içinde): kafe kapalıyken ya da sabah erken saatte de denenebilsin diye saat 15'e kaydırılır. Tam saat kaydığı için iki ekran aynı anı gösterir */
+window.ORNEKTE=parent!==window&&new URLSearchParams(location.search).get('ornek')==='1';
+if(ORNEKTE){const D=Date,s=new D().getHours();if(s<11||s>20){const f=(15-s)*36e5;window.Date=class extends D{constructor(...a){a.length?super(...a):super(D.now()+f)}static now(){return D.now()+f}}}}
 window.DEMLIK=(()=>{
 const SK='demlik-siparis';
 const oku=()=>{try{const l=JSON.parse(localStorage.getItem(SK)||'[]');return Array.isArray(l)?l.filter(x=>x.mod==='masa'||x.tur):[]}catch(e){return[]}};

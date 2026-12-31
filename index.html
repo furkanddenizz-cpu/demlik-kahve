@@ -807,6 +807,7 @@ let STK={};const stokOku=()=>{const e=JSON.stringify(STK);try{STK=window.DEMLIK?
 const recete=ad=>window.DEMLIK?DEMLIK.recete(ad):{},kacCikar=(ad,S={})=>{const h={};for(const a in S){const r=recete(a.split('|')[0]);for(const k in r)h[k]=(h[k]||0)+r[k]*S[a]}let n=20;const r=recete(ad);for(const k in r)if(k in STK)n=Math.min(n,Math.floor((STK[k]-(h[k]||0))/r[k]));return Math.max(0,n)},bitti=ad=>kacCikar(ad)<1;
 const kac=ad=>Object.entries(sepet).reduce((t,[a,m])=>t+(a.split('|')[0]===ad?m:0),0);
 const arti='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>';
+if(window.ORNEKTE)try{['demlik-siparis','demlik-stok','demlik'].forEach(k=>localStorage.removeItem(k))}catch(e){} // canlı örnek her açılışta temiz başlar
 let sepet={},acik=false,suz='',vit=0,nt='';
 /* masa yalnız karekodla belli olur; masa=0 ise ziyaretçi menüye bakar, liste yapar ama sipariş gönderemez */
 let masa=0,yerT=0,teslim='getir',okuttu=false;
@@ -822,9 +823,9 @@ try{const s=JSON.parse(localStorage.getItem('demlik')||'{}');for(const a in s)if
 document.querySelectorAll('[data-wa]').forEach(a=>a.href=wa(a.dataset.wa==='grup'?'Merhaba, grubumuz için atölye ayarlamak istiyoruz.\nKişi sayısı: \nİstediğimiz atölye: ':'Merhaba, bir sorum var: '));
 
 /* açık mı? (İstanbul saati) */
-const simdi=()=>new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Istanbul'}));
+const simdi=()=>window.ORNEKTE?new Date():new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Istanbul'}));
 let acikmi=true,acilis='',kalan=0; // kalan: kapanışa kaç dakika var
-const gunK=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,saatK=d=>KAPALI.includes(gunK(d))?null:SAAT[d.getDay()];
+const gunK=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,saatK=d=>KAPALI.includes(gunK(d))&&!window.ORNEKTE?null:SAAT[d.getDay()];
 const GADI=['pazar','pazartesi','salı','çarşamba','perşembe','cuma','cumartesi'];
 function durum(){
  const p=simdi(),g=p.getDay(),s=p.getHours()+p.getMinutes()/60,b=saatK(p),d=$('durum'),ac=!!b&&s>=b[0]&&s<b[1];
@@ -1079,6 +1080,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&$('nav').classList.contains(
 
 /* ====== SİPARİŞ HATTI: site siparişi yazar, isletme.html okur ve durumunu değiştirir ======
    Örnek sitede ikisi aynı tarayıcının hafızasında buluşur. Gerçek kafede sipOku ve sipYaz bir sunucuya bağlanır. */
+const bildirUst=(tur,ek)=>{if(window.ORNEKTE)parent.postMessage({demlik:tur,...ek},location.origin)};
 const SK='demlik-siparis',sipOku=()=>{try{const l=JSON.parse(localStorage.getItem(SK)||'[]');return Array.isArray(l)?l.filter(x=>x.mod==='masa'||x.tur):[]}catch(e){return[]}},sipYaz=l=>{try{localStorage.setItem(SK,JSON.stringify(l.slice(-60)));return true}catch(e){return false}};
 const BITTI=['teslim','iptal'],yeniMi=x=>Date.now()-x.t<36*36e5,sonSip=()=>sipOku().filter(x=>!x.tur&&!BITTI.includes(x.durum)&&yeniMi(x)).pop();
 const asama=x=>({ // [kısa ad, açıklama, demliğin doluluğu, kaçıncı adım]
@@ -1098,7 +1100,7 @@ function gonder(S){
  x.top=x.urun.reduce((t,u)=>t+u.fy,0);
  if(!sipYaz([...l,x])){ac('<div class="metin"><h2>Sipariş gönderilemedi</h2><p>Tarayıcın kayıt tutmaya izin vermiyor. Siparişini kasaya söyleyebilirsin.</p></div>','Sipariş gönderilemedi');return}
  if(S===sepet){sepet={};nt='';try{localStorage.removeItem('demlik')}catch(e){}}
- stokOku();acik=false;menu();ciz();izle=new Set([x.id]);takip();
+ stokOku();acik=false;menu();ciz();izle=new Set([x.id]);takip();bildirUst('siparis',{ad:x.urun[0].ad,top:x.top});
 }
 function takip(){ // siparişin nerede? demlik, sipariş ilerledikçe dolar
  const l=sipOku().filter(x=>!x.tur&&yeniMi(x)&&(izle.has(x.id)||!BITTI.includes(x.durum))).reverse();if(!l.length)return pen.close();l.forEach(x=>izle.add(x.id));
@@ -1146,7 +1148,7 @@ function ekle(a,n){
  $('kats').classList.remove('yeni');const kg=kaynak?.isConnected?{r:kaynak.getBoundingClientRect(),g:kaynak.cloneNode()}:null;kaynak=null;
  sepet[a]=Math.min(20,(sepet[a]||0)+n);if(sepet[a]<=0)delete sepet[a];
  try{localStorage.setItem('demlik',JSON.stringify(sepet))}catch(e){}
- menu();ciz();if(n>0)firlat(kg);
+ menu();ciz();if(n>0)firlat(kg);bildirUst('sepet',{n:Object.keys(sepet).length});
 }
 const oner=L=>{ // siparişte tatlı yoksa bir tatlı, içecek yoksa bir içecek öner
  const tat=L.some(([a])=>coz(a).u.k.id==='tatli'),ic=L.some(([a])=>coz(a).u.k.id!=='tatli');if(tat&&ic)return'';
@@ -1360,6 +1362,7 @@ if(tel.matches){
  let zb,ew=innerWidth;addEventListener('resize',()=>{if(innerWidth===ew||!basladi)return;ew=innerWidth;clearTimeout(zb);zb=setTimeout(()=>{kur();uyan()},200)});
 }
 
+if(window.ORNEKTE)document.addEventListener('click',()=>setTimeout(()=>{if(acik&&Object.keys(sepet).length)bildirUst('acik')},60)); // ajans sitesindeki adım yazısı için
 /* karekodla gelen doğrudan menüye iner */
 neYaz();
 if(okuttu){const in_=()=>scrollTo({top:$('menu').getBoundingClientRect().top+scrollY-72,behavior:'instant'});let dokundu=false;['pointerdown','wheel','keydown'].forEach(t=>addEventListener(t,()=>dokundu=true,{once:true,passive:true}));in_();const son=()=>{if(!dokundu)in_()};document.fonts?.ready.then(son);addEventListener('load',son)}
