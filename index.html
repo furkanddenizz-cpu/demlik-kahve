@@ -1364,7 +1364,8 @@ if(tel.matches){
 neYaz();
 if(okuttu){const in_=()=>scrollTo({top:$('menu').getBoundingClientRect().top+scrollY-72,behavior:'instant'});let dokundu=false;['pointerdown','wheel','keydown'].forEach(t=>addEventListener(t,()=>dokundu=true,{once:true,passive:true}));in_();const son=()=>{if(!dokundu)in_()};document.fonts?.ready.then(son);addEventListener('load',son)}
 /* örnek siteye karekodsuz gelen, müşteri ya da işletme tarafını seçer; gerçek kafede bu ekran yoktur (ORNEK=false) */
-else if(ORNEK&&!masa&&!location.hash){let g=1;try{g=sessionStorage.getItem('demlik-sordu');sessionStorage.setItem('demlik-sordu',1)}catch(e){}
+else if(ORNEK&&!location.hash){ // ana adres her açılışta sorar; site içinden gelene (dil, işletmeden dönüş) ve masadayken sayfayı yenileyene sormaz
+ const g=document.referrer.startsWith(new URL('.',location.href).href)||(masa&&performance.getEntriesByType('navigation')[0]?.type!=='navigate');
  if(!g){ac(`<div class="test yerd" style="--r:#FFF5DB"><h2 tabindex="-1">Kim olarak gireceksin?</h2><div class="tsec"><button data-kim="m">Müşteri<small>Menüye bak, masandan sipariş ver</small></button><button data-kim="i">İşletme<small>Siparişleri, ciroyu ve stoğu gör</small></button></div></div>`,'Giriş');
   $('ici').querySelector('h2').focus({preventScroll:true});$('ici').querySelector('.tsec').onclick=e=>{const b=e.target.closest('[data-kim]')?.dataset.kim;if(b==='i')location.href='isletme.html';else if(b)pen.close()}}}
 if(EN_MI){
