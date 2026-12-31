@@ -544,6 +544,10 @@ footer{padding-top:34px}footer .w{gap:22px 48px}footer li a,footer li button,foo
 }
 @media(max-width:384px){.sek button{padding:0 9px;font-size:15px}.cub>.w{column-gap:6px}.cub h2{flex-basis:calc(100% - 190px)}.logo{font-size:26px}.durum,.durum span{font-size:13px}.ne{font-size:16px}}
 @media(max-width:719px) and (max-height:700px){.sahne{width:min(56%,25svh)}.bil p{display:none}.vit .sat{margin-top:8px}.sec{margin-top:10px}.sec button{min-height:44px}}
+/* biten ürün */
+.btt{position:absolute;z-index:1;left:10px;top:10px;background:var(--ink);color:#fff;border-radius:99px;padding:8px 14px;font-size:14px;font-weight:600;line-height:1.2}
+.bit .f{filter:grayscale(1);opacity:.5}.bit .fy{color:var(--soft)}#dek:disabled{background:none;color:var(--ink);cursor:default}
+@media(max-width:719px){.btt{position:static;grid-column:3;grid-row:1/6;align-self:center;background:none;color:var(--ink);padding:0;width:52px;text-align:center}}
 /* neredesin, masa kartı, ödeme, takip */
 .ne .ac2{padding:0;font-size:inherit;white-space:nowrap}
 .yerd .tsec button{background:#fff}.yerd .ac2{align-self:flex-start;margin-top:14px}
@@ -677,6 +681,7 @@ footer{padding-top:34px}footer .w{gap:22px 48px}footer li a,footer li button,foo
  <a href="#yer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg><span>Konum</span></a>
 </nav>
 
+<script src="stok.js"></script>
 <script>
 {
 /* ====== İŞLETME BİLGİSİ: müşteri için sadece burası değişir ====== */
@@ -776,9 +781,10 @@ const EN={
 'Bu site üyelik istemez, reklam ya da takip çerezi kullanmaz.':'This site needs no account and uses no advertising or tracking cookies.','Hangi bilgiyi işliyoruz?':'What do we process?','Bu örnek sitede siparişin yalnızca kendi tarayıcında tutulur. Gerçek sitede kafenin barista ekranına gider.':'On this sample site your order stays in your own browser. On a real site it goes to the barista screen.',"Atölye formuna yazdıkların sitede saklanmaz. WhatsApp'ta hazır mesaj olarak açılır ve ancak sen gönderirsen bize ulaşır.":'What you write in the workshop form is not stored. It opens as a WhatsApp message and reaches us only if you send it.',"Yazı tipleri Google Fonts'tan, Balat'ın hava durumu Open-Meteo'dan yüklenir; bu sırada IP adresin bu servislere iletilir.":'Fonts load from Google Fonts and the Balat weather from Open-Meteo; your IP address is shared with these services when they load.','Ne için kullanıyoruz?':'What do we use it for?','Gönderdiğin ad, telefon ve sipariş bilgisini yalnızca siparişini ya da atölye kaydını yerine getirmek için kullanırız.':'We use the name, phone and order you send only to prepare your order or workshop booking.','Hakların':'Your rights',"6698 sayılı Kanun'un 11. maddesine göre verilerine erişme, düzeltme ve silinmesini isteme hakkın var. Bunun için WhatsApp'tan bize ulaşabilirsin.":'Under Article 11 of Turkish Law No. 6698 you can ask to see, correct or delete your data. Write to us on WhatsApp.'};
 Object.assign(EN,{"Balat'ta mahalle kahvecisi. Masandan ya da yoldan sipariş ver.": "A neighbourhood coffee shop in Balat. Order from your table or on the way.", "Dışarıdan sipariş: şimdi öde, gelince hazır olsun.": "Ordering from outside: pay now, ready when you arrive.", "Neredesin?": "Where are you?", "Değiştir": "Change", "Sipariş ver": "Order", "Okut": "Scan", "Masandaki karekodu okut. Dışarıdaysan bunu geç, önce öde.": "Scan the code on your table. If you are outside, skip this and pay first.", "Menüden ya da üç soruda seç, baristanın ekranına düşsün.": "Choose from the menu or in three questions. It lands on the barista's screen.", "Keyfine bak": "Sit back", "Masana gelsin ya da hazır olunca tezgâhtan al.": "We bring it over, or you pick it up at the counter.", "Barista ekranı (örnek)": "Barista screen (sample)", "Sırada": "In line", "Siparişin baristanın ekranına düştü.": "Your order is on the barista's screen.", "Hazırlanıyor": "Being made", "Barista siparişine başladı.": "The barista has started your order.", "Hazır": "Ready", "Tezgâhta seni bekliyor, adını söylemen yeterli.": "Waiting for you at the counter, just say your name.", "Tezgâhtan alabilirsin, masa numaranı söylemen yeterli.": "Pick it up at the counter, just say your table number.", "Masana geliyor.": "On its way to your table.", "Afiyet olsun": "Enjoy", "Bir şey daha istersen masandan kalkmana gerek yok.": "Want something else? No need to get up.", "Yine bekleriz.": "See you again.", "İptal edildi": "Cancelled", "Ödemen kartına iade edilir. Sorun varsa kasaya sor.": "Your payment goes back to your card. Ask at the counter if something is wrong.", "Bir yanlışlık varsa kasaya sor.": "Ask at the counter if this is a mistake.", "Masa süren doldu. Karekodu yeniden okutman yeterli.": "Your table session has ended. Just scan the code again.", "Sipariş gönderilemedi": "Order not sent", "Tarayıcın kayıt tutmaya izin vermiyor. Siparişini kasaya söyleyebilirsin.": "Your browser does not allow saving. You can order at the counter.", "Ödendi": "Paid", "Çıkarken kasada": "Pay when you leave", "Bir şey daha iste": "Order something else", "Barista bunu nasıl görüyor?": "See the barista's side", "Siparişin": "Your order", "Kafedeyim": "I'm at the cafe", "Masamdan sipariş vereceğim": "I'll order from my table", "Şu an kapalıyız, açılınca sipariş verebilirsin": "We are closed now, you can order when we open", "Dışarıdayım": "I'm outside", "Şimdi öderim, gelince hazır olur": "I pay now, it is ready when I arrive", "Önce menüye bakacağım": "I'll look at the menu first", "Masandaki karekodu okut": "Scan the code on your table", "Telefonunun kamerasını masadaki karta tut. Site masanı tanır, siparişin baristaya masa numaranla düşer.": "Point your phone camera at the card. The site knows your table and sends the order to the barista with your table number.", "Okut, seç, masana gelsin.": "Scan, choose, we bring it.", "Kodu okutmuş gibi dene": "Try it as if you scanned", "Geri": "Back", "Bu, denemen için örnek bir masa kartı. Gerçek kafede kart yalnız masada durur.": "This is a sample table card for you to try. In a real cafe the card stays on the table.", "Karekodu okut": "Scan the code", "Hoş geldin": "Welcome", "Garson beklemene gerek yok. Seçtiğin, baristanın ekranına düşer.": "No need to wait for a waiter. Your choice lands on the barista's screen.", "Bana sen seç": "Choose for me", "Üç soru, siparişin hazır": "Three questions and you're done", "Menüden seçeceğim": "I'll use the menu", "Kahve, tatlı ve kahvaltı": "Coffee, sweets and breakfast", "Menüye bak": "See the menu", "Menüye de bakayım": "Let me see the menu too", "Ödeme": "Payment", "Alacağın zaman:": "Pickup time:", "Toplam": "Total", "Burası örnek bir site: kart bilgisi istenmez, para çekilmez. Gerçek sitede bu adımda bankanın güvenli ödeme sayfası açılır.": "This is a sample site: no card details are asked and no money is taken. On a real site the bank's secure payment page opens here.", "Siparişe dön": "Back to order", "Devam et": "Continue", "Baristaya gönder": "Send to barista", "Ödemeye geç": "Go to payment", "Dışarıdan sipariş": "Ordering from outside", "Dışarıdan": "Outside", "Nerede olduğunu seçmedin": "You haven't said where you are", "Seç": "Choose", "Siparişin nasıl gelsin?": "How should we serve it?", "Masama gelsin": "Bring it to me", "Kendim alırım": "I'll pick it up", "Şu an kapalıyız, masadan sipariş alamıyoruz.": "We are closed now, no table orders.", "Ödeme yapılınca siparişin baristaya düşer.": "Your order reaches the barista once it is paid.", "Bugün mutfak kapandı, siparişini açılışa hazırlarız. Ödeme yapılınca siparişin baristaya düşer.": "The kitchen is closed for today, your order will be ready at opening. It reaches the barista once it is paid.", "Şu an kapalıyız, siparişini açılışa hazırlarız. Ödeme yapılınca siparişin baristaya düşer.": "We are closed now, your order will be ready at opening. It reaches the barista once it is paid.", "Siparişin doğrudan baristanın ekranına düşer. Ödeme çıkarken kasada.": "Your order goes straight to the barista's screen. Pay at the counter when you leave.", "Masa 4 karekodu": "Table 4 QR code"});
 Object.assign(EN,{"Balat'ta mahalle kahvecisi. Karekodu okut, garson beklemeden iste.": "A neighbourhood coffee shop in Balat. Scan the code on your table and order without waiting.", "Nasıl?": "How?", "Yardım iste": "Ask for help", "Masandaki karekod menüyü açar, masanı da tanır.": "The code on your table opens the menu and knows your table.", "Masana gelsin ya da tezgâhtan al. Kalkarken ödersin.": "We bring it over or you pick it up. Pay when you leave.", "Kalkarken kasada": "Pay when you leave", "Seçtiğin baristaya düşer, kalkarken ödersin.": "Your choice goes to the barista, you pay when you leave.", "Listen hazır": "Your list is ready", "Masana oturunca karekodu bu telefonla okut. Listen silinmez, siparişin masa numaranla baristaya düşer.": "When you sit down, scan the code with this phone. Your list stays, and the order reaches the barista with your table number.", "Kafede masandaki karekod menüyü açar ve masanı tanır. Seçtiğin baristaya düşer, kalkarken ödersin.": "At the cafe, the code on your table opens the menu and knows your table. Your choice goes to the barista, you pay when you leave.", "Hesabı istiyorum": "The bill, please", "Masanda öde ya da kasaya gel": "Pay at your table or at the counter", "Masama gelir misiniz?": "Could you come over?", "Bir sorum var ya da bir şeye ihtiyacım oldu": "I have a question or need something", "Nasıl yardım edelim?": "How can we help?", "Haber verdik": "We let them know", "Haber veremedik": "We could not send it", "Çağrın barista ekranına düştü, birazdan masandayız.": "Your call is on the barista's screen, we will be with you shortly.", "Tarayıcın kayıt tutmaya izin vermiyor. Kasaya seslenmen yeterli.": "Your browser does not allow saving. Please call out to the counter.", "Tamam": "OK", "Masan henüz belli değil": "We don't know your table yet", "Siparişin doğrudan baristanın ekranına düşer. Kalkarken kasada ödersin.": "Your order goes straight to the barista's screen. Pay at the counter when you leave.", "Listen bu telefonda durur. Masandaki karekodu okutunca siparişi gönderirsin.": "Your list stays on this phone. Scan the code on your table to send it."});
-Object.assign(EN,{"Kim olarak gireceksin?":"Who are you visiting as?","Müşteri":"Customer","Menüye bak, masandan sipariş ver":"See the menu, order from your table","İşletme":"Business","Siparişleri, ciroyu ve stoğu gör":"See orders, revenue and stock","İşletme girişi":"Business login"});
+Object.assign(EN,{"Bugün bitti":"Sold out today","Bugün bitti. Yarın yine var.":"Sold out today. Back tomorrow.","Kim olarak gireceksin?":"Who are you visiting as?","Müşteri":"Customer","Menüye bak, masandan sipariş ver":"See the menu, order from your table","İşletme":"Business","Siparişleri, ciroyu ve stoğu gör":"See orders, revenue and stock","İşletme girişi":"Business login"});
 const GEN={pazar:'Sunday',pazartesi:'Monday','salı':'Tuesday','çarşamba':'Wednesday','perşembe':'Thursday',cuma:'Friday',cumartesi:'Saturday','bugün':'today','yarın':'tomorrow'},HEN={'karlı':'snowy','yağmurlu':'rainy','sisli':'foggy','bulutlu':'cloudy','güneşli':'sunny','açık':'clear'};
 const KEN=[ // değişken sayı içeren cümleler
+ [/^Bugünlük (\d+) adet kaldı.+$/,m=>`Only ${m[1]} left today, we can't add more.`],
  [/^Masa (\d+)\. Seç, garson.+$/,m=>`Table ${m[1]}. Choose and it goes straight to the barista.`],[/^(Baristaya gönder|Örnek ödemeyi yap), (.+)$/,m=>(m[1][0]==='B'?'Send to barista, ':'Make the sample payment, ')+m[2]],[/^(Masa \d+|Dışarıdan), sipariş (\d+)$/,m=>`${m[1][0]==='M'?m[1].replace('Masa','Table'):'Outside'}, order ${m[2]}`],[/^(Önceki s|S)iparişin: (.+)$/,m=>(m[1]==='S'?'Your order: ':'Your earlier order: ')+T(m[2])],[/^Şu an kapalıyız\. Açılış (?:(\S+) )?(\S+)\.$/,m=>`We are closed now. We open ${m[1]?GEN[m[1]]+' ':''}at ${m[2]}.`],
  [/^Açık, kapanış (.+)$/,m=>'Open until '+m[1]],[/^Kapalı, açılış (?:(\S+) )?(\d\d\.\d\d)$/,m=>'Closed, opens '+(m[1]?GEN[m[1]]+' ':'')+m[2]],
  [/^(bugün|yarın|\S+) (\d\d\.\d\d), açılışta$/,m=>`${GEN[m[1]]} ${m[2]}, at opening`],[/^(bugün|yarın|\S+) (\d\d\.\d\d) açılışından 30 dakika sonra$/,m=>`${GEN[m[1]]} ${m[2]}, 30 minutes after opening`],
@@ -787,7 +793,7 @@ const KEN=[ // değişken sayı içeren cümleler
  [/^Yanına (.+)\?$/,m=>`Add ${({'demli çay':'Turkish tea','çikolatalı kurabiye':'a chocolate cookie','San Sebastian':'San Sebastian'})[m[1]]||m[1]}?`],[/^Soru (\d) \/ 3$/,m=>`Question ${m[1]} / 3`],[/^Masa (\d+)$/,m=>'Table '+m[1]],
  [/^Balat şu an (-?\d+) derece, (.+)$/,m=>`Balat right now: ${m[1]}°C, ${HEN[m[2]]}`],[/^Saat (\S+)(?:, (.+)|\.)$/,m=>m[2]?`${m[1]}, ${T(m[2])}`:m[1]+'.'],[/^şimdi (.+)$/,m=>'now '+m[1]],
  [/^(.+) ekle(?:, siparişte (\d+))?$/,m=>`Add ${T(m[1])}`+(m[2]?`, ${m[2]} in your order`:'')],[/^(.+) (azalt|artır)$/,m=>`${m[2]==='azalt'?'Fewer':'More'}: ${T(m[1])}`],[/^(.+) atölyesinden bir an$/,m=>T(m[1])+' workshop'],[/^(.+) atölyesi$/,m=>T(m[1])+' workshop'],[/^(.+) (\+\d+ ₺)$/,m=>T(m[1])+' '+m[2]],
- [/^(.+[.\?!]) Yanına da (.+)\.$/,m=>`${T(m[1])} With ${/simit/.test(m[2])?'a buttered simit':'a slice of San Sebastian'} on the side.`],[/^(.+)\.$/,m=>EN[m[1]]&&EN[m[1]]+'.'],
+ [/^(.+[.\?!]) Yanına da (.+)\.$/,m=>`${T(m[1])} With ${/simit/.test(m[2])?'a buttered simit':/tiramisu/.test(m[2])?'a tiramisu':/kurabiye/.test(m[2])?'a chocolate cookie':'a slice of San Sebastian'} on the side.`],[/^(.+)\.$/,m=>EN[m[1]]&&EN[m[1]]+'.'],
  [/^[^.]+, [^.]+$/,m=>{const p=m[0].split(', '),q=p.map(x=>EN[x]||EN[x[0].toLocaleUpperCase('tr')+x.slice(1)]);return q.every(Boolean)?q.join(', ').toLowerCase():null}]];
 const T=s=>{if(!EN_MI)return s;const d=s.trim().replace(/\s+/g,' ');if(!d)return s;let y=EN[d];if(!y)for(const [r,f] of KEN){const m=r.exec(d);if(m&&(y=f(m)))break}if(!y){const b=EN[d[0].toLocaleUpperCase('tr')+d.slice(1)];if(b)y=b.toLowerCase()}return y?s.replace(s.trim(),()=>y):s};
 
@@ -796,6 +802,9 @@ const wa=m=>'https://wa.me/'+TEL+'?text='+encodeURIComponent(m);
 const H={};KAT.forEach(k=>k.urun.forEach(u=>H[u[0]]={ad:u[0],ac:u[1],fy:u[2],f:u[3],et:u[4]||'',se:u[5]||'',al:u[6]||'',k}));
 /* sepet anahtarı: 'Latte|1|2' = ürün + seçenek sıraları */
 const coz=a=>{const [ad,...s]=a.split('|'),u=H[ad];if(!u||s.length!==u.se.length)return null;let fy=u.fy,ek=[];for(let i=0;i<s.length;i++){const o=SEC[u.se[i]][1][s[i]];if(!o)return null;fy+=o[1];ek.push(o[0])}return{ad,u,fy,ek:ek.join(', ').toLocaleLowerCase('tr')}};
+/* stok (stok.js): işletmede biten ürün menüde kapanır. Sepet de hesaba katılır, elde kalandan fazlası istenemez */
+let STK={};const stokOku=()=>{const e=JSON.stringify(STK);try{STK=window.DEMLIK?DEMLIK.kalanlar():{}}catch(x){STK={}}return e!==JSON.stringify(STK)};stokOku();
+const recete=ad=>window.DEMLIK?DEMLIK.recete(ad):{},kacCikar=(ad,S={})=>{const h={};for(const a in S){const r=recete(a.split('|')[0]);for(const k in r)h[k]=(h[k]||0)+r[k]*S[a]}let n=20;const r=recete(ad);for(const k in r)if(k in STK)n=Math.min(n,Math.floor((STK[k]-(h[k]||0))/r[k]));return Math.max(0,n)},bitti=ad=>kacCikar(ad)<1;
 const kac=ad=>Object.entries(sepet).reduce((t,[a,m])=>t+(a.split('|')[0]===ad?m:0),0);
 const arti='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>';
 let sepet={},acik=false,suz='',vit=0,nt='';
@@ -881,15 +890,15 @@ const TEST={
     ['Yanına ne koyalım?',[['Tatlı bir şey','','t'],['Tuzlu bir şey','','s'],['Yalnız içecek','','']]]],
  sicak:{y:['Latte','Çift espresso, ipek gibi süt. Yumuşak başlar, uzun kalır.'],s:['Türk kahvesi','Bakır cezvede, ağır ateşte. Kısa ama lafı uzatır.'],t:['Mocha','Espressonun bitter çikolatayla buluşmuş hâli.'],k:['Salep','Sütle ağır ağır pişer, tarçını bol olur.']},
  soguk:{y:['Buzlu latte','Soğuk süt, üstüne sıcak espresso. Karıştırmak sana kalmış.'],s:['Buzlu Americano','Çift espresso, bol buz. Araya süt girmez.'],t:['Buzlu karamel latte','Dibindeki karamel ev yapımı, son yudum en iyisi.'],k:['Ev limonatası','Her sabah sıkılır, nanesi taze.']},
- yan:{t:'San Sebastian',s:'Tereyağlı simit'}};
+ yan:{t:['San Sebastian','Tiramisu','Çikolatalı kurabiye'],s:['Tereyağlı simit']}};
 function test(){
  const c=[];$('ici').onchange=null;
  const soru=()=>{const n=c.length;if(n===3)return bitir();const [q,o]=TEST.S[n],r=n?KAT.find(k=>k.id===c[0]).renk:'#FFF5DB';
   ac(`<div class="test" style="--r:${r}"><span class="say">Soru ${n+1} / 3</span><h2 tabindex="-1">${q}</h2><div class="tsec">${o.map(([a,b],i)=>`<button data-i="${i}">${a}${b?`<small>${b}</small>`:''}</button>`).join('')}</div></div>`,'Senin kahven hangisi?');
   $('ici').querySelector('h2').focus({preventScroll:true});$('ici').querySelector('.tsec').onclick=e=>{const b=e.target.closest('button');if(b){c.push(o[b.dataset.i][2]);soru()}}};
- const bitir=()=>{const [ad,ne]=TEST[c[0]][c[1]],u=H[ad],y=TEST.yan[c[2]],v=y&&H[y],IK=v?[ad,y]:[ad],hemen=!!oturum()&&acikmi&&!Object.keys(sepet).length;
+ const bitir=()=>{let [ad,ne]=TEST[c[0]][c[1]];if(bitti(ad)){const q=Object.values(H).find(x=>x.k.id===c[0]&&!bitti(x.ad));if(q){ad=q.ad;ne=q.ac+'.'}}const u=H[ad],y=(TEST.yan[c[2]]||[]).find(x=>!bitti(x)),v=y&&H[y],IK=v?[ad,y]:[ad],hemen=!!oturum()&&acikmi&&!Object.keys(sepet).length;
   const sor=IK.flatMap(x=>[...H[x].se].filter(k=>/[ki]/.test(k))),an=x=>[x,...[...H[x].se].map(k=>$('ici').querySelector(`[name=t${k}]:checked`)?.value||0)].join('|');
-  ac(`<div class="test" style="--r:${u.k.renk}"><div class="tson"><img src="img/${u.f}.webp" alt="${ad}"><div><span class="say">${c[1]==='k'?'Senin içeceğin':'Senin kahven'}</span><h2 tabindex="-1">${ad}</h2><p>${ne}${v?` Yanına da ${y==='San Sebastian'?'bir dilim San Sebastian':'tereyağlı simit'}.`:''}</p>${sor.length?`<div class="tsor">${sor.map(k=>`<fieldset><legend>${SEC[k][0]}</legend><div class="scm">${SEC[k][1].map((o,j)=>`<label><input type="radio" name="t${k}" value="${j}"${j?'':' checked'}><span>${o[0]}${o[1]?' +'+o[1]+' ₺':''}</span></label>`).join('')}</div></fieldset>`).join('')}</div>`:''}<div class="sat"><button class="btn d" id="tek"></button>${hemen?'<button class="btn" id="tsp">Menüye de bakayım</button>':''}<button class="btn" id="tyn">Baştan</button></div></div></div></div>`,'Senin kahven: '+ad);
+  ac(`<div class="test" style="--r:${u.k.renk}"><div class="tson"><img src="img/${u.f}.webp" alt="${ad}"><div><span class="say">${c[1]==='k'?'Senin içeceğin':'Senin kahven'}</span><h2 tabindex="-1">${ad}</h2><p>${ne}${v?` Yanına da ${({'San Sebastian':'bir dilim San Sebastian','Tereyağlı simit':'tereyağlı simit','Tiramisu':'tiramisu','Çikolatalı kurabiye':'çikolatalı kurabiye'})[y]}.`:''}</p>${sor.length?`<div class="tsor">${sor.map(k=>`<fieldset><legend>${SEC[k][0]}</legend><div class="scm">${SEC[k][1].map((o,j)=>`<label><input type="radio" name="t${k}" value="${j}"${j?'':' checked'}><span>${o[0]}${o[1]?' +'+o[1]+' ₺':''}</span></label>`).join('')}</div></fieldset>`).join('')}</div>`:''}<div class="sat"><button class="btn d" id="tek"></button>${hemen?'<button class="btn" id="tsp">Menüye de bakayım</button>':''}<button class="btn" id="tyn">Baştan</button></div></div></div></div>`,'Senin kahven: '+ad);
   const yaz=()=>{$('tek').textContent=(hemen?'Baristaya gönder, ':v?'İkisini ekle, ':'Siparişe ekle, ')+tl(IK.reduce((t,x)=>t+coz(an(x)).fy,0))};yaz();$('ici').onchange=yaz;
   const koy=()=>IK.map(an).forEach(x=>ekle(x,1));
   $('ici').querySelector('h2').focus({preventScroll:true});
@@ -898,22 +907,22 @@ function test(){
   $('tyn').onclick=()=>{c.length=0;soru()}};
  soru();
 }
-const dug=a=>{const n=kac(a);return `<button class="ek${n?' var':''}" data-e="${a}" aria-label="${a} ekle${n?', siparişte '+n:''}">${n||arti}</button>`};
+const dug=a=>{const n=kac(a);if(!n&&bitti(a))return '<span class="btt">Bugün bitti</span>';return `<button class="ek${n?' var':''}" data-e="${a}" aria-label="${a} ekle${n?', siparişte '+n:''}">${n||arti}</button>`};
 const adi=x=>`<button class="ac" data-d="${x.ad}">${x.ad}</button>`;
 const et=u=>(u.et.includes('V')?'<span class="et">Vegan</span>':'')+(u.et.includes('K')?'<span class="et">Kafeinsiz</span>':'');
 function menu(){
  cubyaz();
  $('kats').innerHTML=(suz?KAT:[KAT[kat]]).map(k=>{
   const u=k.urun.map(x=>H[x[0]]).filter(x=>!suz||x.et.includes(suz));if(!u.length)return '';
-  return `<section class="kat" data-k="${k.id}" style="--r:${k.renk};--st:6" aria-label="${k.ad}">${suz?`<h3 class="kb">${k.ad}</h3>`:''}<div class="urn${!suz&&k.id==='tatli'?' yildiz':''}">${u.map((x,n)=>`<article class="u" style="--n:${n}"><div class="f"><img src="img/${x.f}.webp" alt="${x.ad}" loading="${n<6?'eager':'lazy'}" width="900" height="900" data-foto="${x.ad}"></div>${dug(x.ad)}<h3>${adi(x)}</h3><p>${x.ac}</p><span class="fy">${tl(x.fy)}${et(x)}</span></article>`).join('')}${suz?'':`<button class="tkart${k.id==='tatli'?' g3':u.length%2?'':' g2'}" data-test><b>Kararsız mısın? Üç soruda kahveni bulalım.</b><span>Teste başla</span></button>`}</div></section>`}).join('');
+  return `<section class="kat" data-k="${k.id}" style="--r:${k.renk};--st:6" aria-label="${k.ad}">${suz?`<h3 class="kb">${k.ad}</h3>`:''}<div class="urn${!suz&&k.id==='tatli'?' yildiz':''}">${u.map((x,n)=>`<article class="u${bitti(x.ad)?' bit':''}" style="--n:${n}"><div class="f"><img src="img/${x.f}.webp" alt="${x.ad}" loading="${n<6?'eager':'lazy'}" width="900" height="900" data-foto="${x.ad}"></div>${dug(x.ad)}<h3>${adi(x)}</h3><p>${x.ac}</p><span class="fy">${tl(x.fy)}${et(x)}</span></article>`).join('')}${suz?'':`<button class="tkart${k.id==='tatli'?' g3':u.length%2?'':' g2'}" data-test><b>Kararsız mısın? Üç soruda kahveni bulalım.</b><span>Teste başla</span></button>`}</div></section>`}).join('');
 }
 $('kats').onclick=e=>{
  const d=e.target.closest('[data-d]'),b=e.target.closest('[data-e]');kaynak=e.target.closest('.u')?.querySelector('img');
  if(e.target.closest('[data-test]'))test();else if(d)detay(d.dataset.d);else if(b)hizli(b.dataset.e);
 };
-const hizli=ad=>{ // telefonda artı hemen ekler; şekeri ya da iç malzemesi sorulması gerekenler pencere açar
+const hizli=ad=>{if(bitti(ad))return azKaldi(ad,0); // telefonda artı hemen ekler; şekeri ya da iç malzemesi sorulması gerekenler pencere açar
  const se=H[ad].se;if(se&&(!tel.matches||/[ki]/.test(se)))return detay(ad);
- const a=[ad,...[...se].map(()=>0)].join('|');ekle(a,1);if(tel.matches)bildir(a)};
+ const a=[ad,...[...se].map(()=>0)].join('|');if(ekle(a,1)!==false&&tel.matches)bildir(a)};
 function bildir(a){const c=coz(a),b=$('bild');clearTimeout(bildir.z);
  b.innerHTML=`<span><b>${c.ad} eklendi</b>${c.ek?`<small>${c.ek}</small>`:''}</span>${c.ek?'<button>Değiştir</button>':''}`;b.classList.add('gor');
  const q=b.querySelector('button');if(q)q.onclick=()=>{b.classList.remove('gor');detay(c.ad,a)};bildir.z=setTimeout(()=>b.classList.remove('gor'),5000)}
@@ -937,7 +946,7 @@ function detay(ad,yerine){ // yerine: az önce eklenen, yenisiyle değişecek sa
  const key=()=>[ad,...[...u.se].map((s,i)=>$('ici').querySelector(`[name=o${i}]:checked`).value)].join('|');
  const yaz=()=>{const c=coz(key()),bit=/yulaf|badem/.exec(c.ek);
   let a=u.al;if(bit)a=a.split(', ').filter(x=>x!=='Süt').concat(bit[0]==='yulaf'?'Yulaf (gluten)':'Badem').join(', ');
-  $('dal').textContent=a||'bildirilmesi gereken alerjen yok';$('dn').textContent=n;$('dek').textContent=(yerine?'Değiştir, ':'Ekle, ')+tl(c.fy*n)};
+  $('dal').textContent=a||'bildirilmesi gereken alerjen yok';$('dn').textContent=n;$('dek').textContent=bitti(ad)?'Bugün bitti':(yerine?'Değiştir, ':'Ekle, ')+tl(c.fy*n);$('dek').disabled=bitti(ad)};
  $('ici').onchange=yaz;$('daz').onclick=()=>{n=Math.max(1,n-1);yaz()};$('dar').onclick=()=>{n=Math.min(20,n+1);yaz()};
  $('dek').onclick=()=>{if(yerine)ekle(yerine,-1);ekle(key(),n);pen.close()};yaz();
 }
@@ -1083,12 +1092,13 @@ const yeniId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 function gonder(S){
  if(!oturum())return kartSor('Masa süren doldu. Karekodu yeniden okutman yeterli.');
  if(!acikmi)return kartSor();
+ stokOku();for(const a in S){const ad=a.split('|')[0],b={...S};delete b[a];const m=kacCikar(ad,b);if(m<S[a]){if(S===sepet){if(m)sepet[a]=m;else delete sepet[a];try{localStorage.setItem('demlik',JSON.stringify(sepet))}catch(e){}}menu();return azKaldi(ad,m)}} // başka masa son dilimi almış olabilir
  const l=sipOku(),gun=new Date().toDateString(),no=l.filter(x=>!x.tur&&new Date(x.t).toDateString()===gun).reduce((m,x)=>Math.max(m,x.no),0)+1;
  const x={id:yeniId(),no,mod:'masa',masa,teslim,not:nt.trim(),ing:EN_MI,t:Date.now(),durum:'yeni',top:0,urun:Object.entries(S).map(([a,m])=>{const c=coz(a);return{m,ad:c.ad,ek:c.ek,fy:c.fy*m}})};
  x.top=x.urun.reduce((t,u)=>t+u.fy,0);
  if(!sipYaz([...l,x])){ac('<div class="metin"><h2>Sipariş gönderilemedi</h2><p>Tarayıcın kayıt tutmaya izin vermiyor. Siparişini kasaya söyleyebilirsin.</p></div>','Sipariş gönderilemedi');return}
  if(S===sepet){sepet={};nt='';try{localStorage.removeItem('demlik')}catch(e){}}
- acik=false;menu();ciz();izle=new Set([x.id]);takip();
+ stokOku();acik=false;menu();ciz();izle=new Set([x.id]);takip();
 }
 function takip(){ // siparişin nerede? demlik, sipariş ilerledikçe dolar
  const l=sipOku().filter(x=>!x.tur&&yeniMi(x)&&(izle.has(x.id)||!BITTI.includes(x.durum))).reverse();if(!l.length)return pen.close();l.forEach(x=>izle.add(x.id));
@@ -1116,6 +1126,8 @@ function kartSor(not=''){ // masa elle seçilmez; yalnız masadaki karekod açar
  $('ici').querySelector('h2').focus({preventScroll:true});$('kgeri').onclick=()=>{pen.close();demlikGit('menu')};
  if($('okut'))$('okut').onclick=()=>{masaAc(4);neYaz();pen.close();ciz();if(n){acik=true;ciz()}else demlikGit('menu')};
 }
+const stokTaze=()=>{if(stokOku()){$('kats').classList.remove('yeni');menu();ciz()}};
+addEventListener('storage',e=>{if(e.key==='demlik-stok'||e.key===SK||e.key===null)stokTaze()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)stokTaze()});setInterval(stokTaze,60000);
 /* yardım: garson beklemeden sipariş verilir ama insan gerektiğinde tek dokunuşla gelir */
 const ISTEK=[['Hesabı istiyorum','Masanda öde ya da kasaya gel','Hesap istiyor'],['Masama gelir misiniz?','Bir sorum var ya da bir şeye ihtiyacım oldu','Yardım istiyor']];
 function yardim(){
@@ -1128,7 +1140,9 @@ function yardim(){
   $('ytm').onclick=()=>pen.close();$('ici').querySelector('h2').focus({preventScroll:true})};
 }
 /* sipariş */
+const azKaldi=(ad,n)=>{acik=false;ciz();$('ici').onchange=null;ac(`<div class="test yerd" style="--r:var(--pem)"><h2 tabindex="-1">${ad}</h2><p>${n?`Bugünlük ${n} adet kaldı, daha fazlasını ekleyemiyoruz.`:'Bugün bitti. Yarın yine var.'}</p><div class="sat"><button class="btn d" id="aztm">Tamam</button></div></div>`,ad);$('aztm').onclick=()=>pen.close();$('ici').querySelector('h2').focus({preventScroll:true})};
 function ekle(a,n){
+ if(n>0){const ad=a.split('|')[0],m=kacCikar(ad,sepet);if(m<n){const v=kac(ad);setTimeout(()=>azKaldi(ad,m+v),0);if(!m)return false;n=m}}
  $('kats').classList.remove('yeni');const kg=kaynak?.isConnected?{r:kaynak.getBoundingClientRect(),g:kaynak.cloneNode()}:null;kaynak=null;
  sepet[a]=Math.min(20,(sepet[a]||0)+n);if(sepet[a]<=0)delete sepet[a];
  try{localStorage.setItem('demlik',JSON.stringify(sepet))}catch(e){}
@@ -1136,7 +1150,7 @@ function ekle(a,n){
 }
 const oner=L=>{ // siparişte tatlı yoksa bir tatlı, içecek yoksa bir içecek öner
  const tat=L.some(([a])=>coz(a).u.k.id==='tatli'),ic=L.some(([a])=>coz(a).u.k.id!=='tatli');if(tat&&ic)return'';
- const u=H[ic?(L.some(([a])=>coz(a).u.k.id==='sicak')?'Çikolatalı kurabiye':'San Sebastian'):'Demli çay'];
+ const u=H[ic?(L.some(([a])=>coz(a).u.k.id==='sicak')?'Çikolatalı kurabiye':'San Sebastian'):'Demli çay'];if(bitti(u.ad))return'';
  return `<div class="one"><img src="img/${u.f}.webp" alt=""><span>Yanına ${u.ad.toLocaleLowerCase('tr').replace('san sebastian','San Sebastian')}?<small>${tl(u.fy)}</small></span><button data-a="${u.ad}" data-n="1">Ekle</button></div>`};
 function ciz(){
  const yerde=!!oturum(),S=sonSip();
